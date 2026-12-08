@@ -157,6 +157,7 @@ function updateBoard(idx) {
 // ---------------------------------------------------------------------------
 // Reveals
 // ---------------------------------------------------------------------------
+const narrated = new Set(['question', 'thesis', 'ev-pitch', 'ev-strike1', 'ev-strike2', 'ev-strike3', 'cory', 'gabriel', 'rose', 'troy', 'craft-language', 'craft-directions', 'craft-setting', 'fence-inside', 'world', 'frq', 'reflection', 'finale']);
 const splits = new Map();
 function revealHeading(h) {
   if (calm) return;
@@ -175,6 +176,8 @@ function watchScenes() {
         if (e.isIntersecting && !el.classList.contains('is-in')) {
           el.classList.add('is-in', 'was-in');
           $$('.h', el).forEach(revealHeading);
+          // With sound on, the narrator reads the stage direction as the scene arrives.
+          if (narrated.has(el.dataset.key) && body.classList.contains('is-live')) audio.say(`dir-${el.dataset.key}`, { delay: 500, volume: 0.9 });
         } else if (!e.isIntersecting) el.classList.remove('is-in');
       });
     },
@@ -263,6 +266,7 @@ function openGate() {
   if (!calm) flash.classList.add('is-on');
   gsap.to(P, { gate: 1, duration: calm ? 0.01 : 3.6, ease: 'power2.inOut', overwrite: true });
   audio.gates();
+  audio.say('closing', { delay: 2600 });
 }
 function closeGate() {
   gateOpen = false;
@@ -347,6 +351,18 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && program.classList.contains('is-open')) setProgram(false);
 });
 
+// A character's line plays when asked for, whether or not ambient sound is on.
+$$('.say__btn').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('is-playing')) return audio.hush();
+    audio.say(`line-${btn.dataset.say}`, {
+      force: true,
+      onStart: () => btn.classList.add('is-playing'),
+      onEnd: () => btn.classList.remove('is-playing'),
+    });
+  })
+);
+
 const soundBtn = $('[data-action="sound"]');
 function setSound(on) {
   audio.set(on);
@@ -411,6 +427,7 @@ function enter(withSound, instant = false) {
     .to(P, { intro: 1, duration: 4.4, ease: 'power3.inOut' }, 0.25)
     // The title lands like dropped lumber.
     .to(chars, { yPercent: 0, rotation: 0, duration: 1.05, ease: 'bounce.out', stagger: 0.09 }, 2.6)
+    .add(() => audio.say('dir-hero', { volume: 0.9 }), 0.9)
     .add(() => audio.hammer(1), 2.98)
     .add(() => audio.hammer(0.9), 3.07)
     .add(() => audio.hammer(1), 3.16)

@@ -389,9 +389,27 @@ export const finale = {
   restart: 'Return to the first board',
 };
 
+// ---------------------------------------------------------------------------
+// Voices. These lines are ours, written in plain words; none is quoted from the play.
+// The audio in public/voice is synthesized. To use your own recordings, save them
+// over the files with the same names (line-troy.mp3, line-cory.mp3, and so on).
+// ---------------------------------------------------------------------------
+export const voice = {
+  caption: 'in our words',
+  credit: 'Voices are synthesized with the open-source Kokoro model. The lines the characters speak were written for this project.',
+  lines: {
+    cory: 'I spent eighteen years trying to get out from under his shadow. It took his funeral for me to see that the shadow was shaped like me.',
+    gabriel: 'They took a piece of my head in the war, and my brother got a house out of it. That’s all right. I have my horn, and Saint Peter knows my name.',
+    rose: 'I asked for a fence to keep the people I love close. I did not know I would end up standing inside it by myself.',
+    troy: 'I gave this family everything a man is supposed to give. A roof. A paycheck. My whole back. Nobody ever told me there was supposed to be more than that.',
+  },
+};
+
 export const credits = {
   heading: 'Program notes',
   made: 'An original interpretation built for AP Literature. The yard, the figures, and the fence were modeled for this project.',
+  voices: voice.credit,
+  assets: 'Brick and pine textures come from the three.js examples library. The sky used for lighting is a Poly Haven HDRI (CC0), packaged by pmndrs.',
   works: [
     { text: 'Wilson, August. Fences. Plume, 1986.' },
     {

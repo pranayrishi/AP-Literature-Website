@@ -10,6 +10,13 @@ const inning = (n) => {
 const rows = (list) =>
   `<dl class="rows">${list.map((r) => `<div class="row r"><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl>`;
 
+const say = (who, name) =>
+  `<figure class="say r">
+     <button class="say__btn" type="button" data-say="${who}" aria-label="Hear ${esc(name)}’s line"><span class="say__icon" aria-hidden="true"></span></button>
+     <blockquote class="say__text">${esc(C.voice.lines[who])}</blockquote>
+     <figcaption class="say__by">${esc(name.split(' ')[0])}, ${esc(C.voice.caption)}</figcaption>
+   </figure>`;
+
 const scene = (key, side, inn, body, extra = '') =>
   `<section class="scene scene--${side} ${extra}" id="${key}" data-key="${key}" data-inning="${inn}"><div class="scene__inner">${body}</div></section>`;
 
@@ -85,6 +92,7 @@ function characters() {
          <h2 class="h">${esc(c.name)}</h2>
          <p class="role r">${esc(c.role)}</p>
          <p class="lede r">${esc(c.heading)}</p>
+         ${say(c.id, c.name)}
          ${rows(c.rows)}`
       )
     )
@@ -101,6 +109,7 @@ function complexity() {
      <h2 class="h">${esc(c.name)}</h2>
      <p class="role r">${esc(c.role)}</p>
      <p class="lede r">${esc(c.heading)}</p>
+     ${say(c.id, c.name)}
      ${rows(c.qa.map((x) => ({ k: x.q, v: x.a })))}`
   );
 }
@@ -261,6 +270,8 @@ function credits() {
     10,
     `<h2 class="h h--sm">${esc(c.heading)}</h2>
      <p class="r">${esc(c.made)}</p>
+     <p class="r">${esc(c.voices)}</p>
+     <p class="r">${esc(c.assets)}</p>
      <p class="k r">Company</p>
      <p class="r">${C.project.members.map(esc).join(', ')}. ${esc(C.project.course)}, ${esc(C.project.classPeriod)}.</p>
      <p class="k r">Works cited</p>

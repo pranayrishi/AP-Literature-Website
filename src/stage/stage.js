@@ -253,8 +253,8 @@ export async function createStage(canvas, { labelRoot, calm = false, quality, on
       beam.quaternion.setFromUnitVectors(up, v.normalize());
       beamMat.uniforms.strength.value = clamp(sI / 260) * 0.2;
     }
-    gateLight.intensity = glory * 170;
-    sky.glowMat.opacity = glory * 0.3;
+    gateLight.intensity = glory * 60;
+    sky.glowMat.opacity = glory * 0.06;
     sky.rayMat.opacity = glory * 0.3;
     renderer.toneMappingExposure = Lt.exposure;
 

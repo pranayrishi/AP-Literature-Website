@@ -126,6 +126,32 @@ export function createAudio() {
     });
   }
 
+  // Spoken clips: the narrator's stage directions and the characters' lines.
+  let speaking = null;
+  let sayTimer = 0;
+  function hush() {
+    clearTimeout(sayTimer);
+    if (speaking) {
+      speaking.pause();
+      speaking.dispatchEvent(new Event('ended'));
+      speaking = null;
+    }
+  }
+  function say(file, { force = false, delay = 0, volume = 1, onStart, onEnd } = {}) {
+    if (!on && !force) return;
+    hush();
+    sayTimer = setTimeout(() => {
+      const clip = new Audio(`/voice/${file}.mp3`);
+      clip.volume = volume;
+      clip.addEventListener('ended', () => {
+        if (speaking === clip) speaking = null;
+        onEnd && onEnd();
+      });
+      speaking = clip;
+      clip.play().then(() => onStart && onStart(), () => onEnd && onEnd());
+    }, delay);
+  }
+
   function set(value) {
     on = value;
     if (on) {
@@ -135,7 +161,8 @@ export function createAudio() {
       startNight();
     }
     if (master) master.gain.linearRampToValueAtTime(on ? 0.9 : 0, ctx.currentTime + 0.4);
+    if (!on) hush();
   }
 
-  return { set, hammer, lamp, gates, isOn: () => on };
+  return { set, hammer, lamp, gates, say, hush, isOn: () => on };
 }

@@ -20,6 +20,13 @@ Every sentence on the site is in [`src/content.js`](src/content.js). Change the 
 - Group names and class period: `project.members` and `project.classPeriod`
 - Individual reflections: `reflection.responses` (one entry per person, three answers each)
 
+## Use your own voices
+
+The narrator and the four character lines are audio files in `public/voice`. They are synthesized with the open-source Kokoro model. To use your own recordings, record each line and save it over the file with the same name:
+
+- `line-troy.mp3`, `line-cory.mp3`, `line-rose.mp3`, `line-gabriel.mp3` (the text of each is in `voice.lines` in `src/content.js`)
+- `dir-<section>.mp3` for the narrator's stage directions, and `closing.mp3` for the last line
+
 ## How it is put together
 
 | Path | What it does |
@@ -32,9 +39,11 @@ Every sentence on the site is in [`src/content.js`](src/content.js). Change the 
 | `src/stage/fence.js` | The fence, as a function of scroll |
 | `src/stage/figures.js` | The peg figures |
 | `src/stage/sky.js` | Sky, skyline, dust, and the light behind the gate |
-| `src/audio.js` | Synthesized sound (off unless you turn it on) |
+| `src/audio.js` | Sound effects and voice playback (off unless you turn it on) |
+| `public/textures` | Pine and brick photographs from the three.js examples library |
+| `public/voice` | Narration and character lines |
 
-Built with Vite, Three.js, GSAP and Lenis.
+Built with Vite, Three.js, postprocessing, n8ao, GSAP and Lenis. Image-based lighting uses a Poly Haven HDRI (CC0) from the pmndrs assets package.
 
 ## Sources
 
