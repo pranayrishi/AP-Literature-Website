@@ -132,9 +132,10 @@ export function createAudio() {
   function hush() {
     clearTimeout(sayTimer);
     if (speaking) {
-      speaking.pause();
-      speaking.dispatchEvent(new Event('ended'));
+      const clip = speaking;
       speaking = null;
+      clip.pause();
+      clip.dispatchEvent(new Event('ended'));
     }
   }
   function say(file, { force = false, delay = 0, volume = 1, onStart, onEnd } = {}) {

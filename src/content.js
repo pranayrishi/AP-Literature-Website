@@ -405,6 +405,32 @@ export const voice = {
   },
 };
 
+// The four evidence scenes, staged. Each is a short exchange in our own words that
+// follows what happens in the play; none of it is quoted. [speaker, line]
+export const exchanges = {
+  'ev-pitch': [
+    ['cory', 'Can I ask you something? Have you ever liked me?'],
+    ['troy', 'Nobody said liking was part of it. You eat. You have a bed. That is a man doing his job.'],
+    ['troy', 'Stop worrying about who likes you. Worry about whether they do right by you.'],
+  ],
+  'ev-strike1': [
+    ['troy', 'My father gave me work and nothing kind. But he stayed. I walked out at fourteen, and I have been a man ever since.'],
+    ['cory', 'You went to my coach. You told him I was finished.'],
+    ['troy', 'You let the job go and you lied to me about it. That is one strike. Do not get to three.'],
+  ],
+  'ev-strike2': [
+    ['troy', 'Eighteen years I stood on first base. I saw a chance to steal second, and I took it.'],
+    ['rose', 'I was standing right there beside you. Eighteen years. I had wants too, and I planted every one of them in you.'],
+    ['troy', 'You put your hands on me, boy. That is two strikes.'],
+  ],
+  'ev-strike3': [
+    ['cory', 'I am done asking your permission. You do not count in this house anymore.'],
+    ['troy', 'Then you are a man. A man finds his own house. Your things will be on the other side of that fence.'],
+    ['troy', 'And you, Death. Come when you are ready. I will be right here.'],
+  ],
+};
+export const exchangeUi = { play: 'Play the scene', stop: 'Stop the scene', note: 'The scene in our words, acted out in the yard.' };
+
 export const credits = {
   heading: 'Program notes',
   made: 'An original interpretation built for AP Literature. The yard, the figures, and the fence were modeled for this project.',

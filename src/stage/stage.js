@@ -126,6 +126,24 @@ export async function createStage(canvas, { labelRoot, calm = false, quality, on
     }
   }
 
+  // One caption that follows whoever is speaking.
+  const speech = { who: null };
+  let bubble = null;
+  if (labelRoot) {
+    bubble = document.createElement('p');
+    bubble.className = 'bubble';
+    bubble.innerHTML = '<span class="bubble__who"></span><span class="bubble__text"></span>';
+    labelRoot.appendChild(bubble);
+  }
+  function speak(who, text) {
+    speech.who = who || null;
+    cast.setSpeaker(speech.who);
+    if (bubble && who) {
+      bubble.firstChild.textContent = cast.names[who];
+      bubble.lastChild.textContent = text;
+    }
+  }
+
   const params = {
     intro: calm ? 1 : 0, // 0 = overture, 1 = scripted
     lights: calm ? [1, 1, 1] : [0, 0, 0], // key, fill, porch
@@ -213,7 +231,9 @@ export async function createStage(canvas, { labelRoot, calm = false, quality, on
 
     // ---- cast ----
     const dance = clamp((glory - 0.25) * 2) * (idx > finaleIndex - 0.5 ? 1 : 0);
-    cast.update(shots[i].cast, shots[i + 1].cast, easeInOutCubic(f), t, dance, calm);
+    cast.update(shots[i].cast, shots[i + 1].cast, easeInOutCubic(f), t, dt, dance, calm);
+    yard.animated.door.rotation.y = lerp(yard.animated.door.rotation.y, -cast.doorOpen * 1.5, 1 - Math.exp(-dt * 8));
+    yard.animated.bat.visible = !cast.batInHand;
 
     // ---- light ----
     const Lt = S.L;
@@ -305,9 +325,18 @@ export async function createStage(canvas, { labelRoot, calm = false, quality, on
 
     composer.render(dt);
 
-    // ---- labels ----
+    // ---- labels and the speech caption ----
     const near = Math.round(idx);
-    const showLabels = shots[near].labels && Math.abs(idx - near) < 0.32 && params.walk < 0.01;
+    const showLabels = !speech.who && shots[near].labels && Math.abs(idx - near) < 0.32 && params.walk < 0.01;
+    if (bubble) {
+      const on = speech.who && cast.labelPosition(speech.who, camera, out, 0.3);
+      if (on) {
+        const bx = clamp(((out.x + 1) / 2) * size.w, 170, size.w - 170);
+        const by = Math.max(150, ((1 - out.y) / 2) * size.h);
+        bubble.style.transform = `translate3d(${bx}px, ${by}px, 0) translate(-50%, -100%)`;
+        bubble.classList.add('is-on');
+      } else bubble.classList.remove('is-on');
+    }
     for (const k in labels) {
       const el2 = labels[k];
       const on = showLabels && cast.labelPosition(k, camera, out);
@@ -420,6 +449,7 @@ export async function createStage(canvas, { labelRoot, calm = false, quality, on
     enterWalk,
     setIndex: (n) => (state.target = n),
     jump: (n) => (state.target = state.index = n),
+    speak,
     debug: { ao, dofPass, dof, bloom, composer, renderer, scene, camera, spot, beam },
   };
 }

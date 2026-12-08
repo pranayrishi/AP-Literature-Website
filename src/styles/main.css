@@ -526,6 +526,94 @@ main {
   margin-top: 0.7em;
 }
 
+/* The caption that follows whoever is speaking in the yard. */
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(21rem, 70vw);
+  margin: 0;
+  padding: 0.6rem 0.85rem 0.7rem;
+  background: var(--chalk);
+  color: var(--night);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+  will-change: transform;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -0.45rem;
+  border: 0.45rem solid transparent;
+  border-top-color: var(--chalk);
+}
+.bubble.is-on {
+  opacity: 1;
+}
+.bubble__who {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a3a22;
+  margin-bottom: 0.1rem;
+}
+
+/* A staged exchange inside an evidence panel. */
+.exchange {
+  margin: 1.2rem 0 0.4rem;
+  padding: 1rem 1.1rem 1.05rem;
+  background: rgba(8, 7, 16, 0.55);
+  border-left: 3px solid var(--furnace);
+}
+.exchange__btn.is-playing {
+  background: var(--furnace);
+  border-color: var(--furnace);
+}
+.exchange__note {
+  margin-top: 0.6rem !important;
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--chalk-2);
+}
+.exchange__lines {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+.exchange__lines li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  column-gap: 0.7rem;
+  align-items: baseline;
+  opacity: 0.72;
+  transition: opacity 0.25s ease-out;
+}
+.exchange__lines li.is-now {
+  opacity: 1;
+}
+.exchange__who {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--porch);
+}
+.exchange__text {
+  font-style: italic;
+  line-height: 1.4;
+}
+
 /* A character's line, with a button to hear it. */
 .say {
   display: grid;

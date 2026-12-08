@@ -67,6 +67,7 @@ try {
     jump() {},
     nudge() {},
     enterWalk() {},
+    speak() {},
   };
 }
 window.__stage = stage;
@@ -178,7 +179,10 @@ function watchScenes() {
           $$('.h', el).forEach(revealHeading);
           // With sound on, the narrator reads the stage direction as the scene arrives.
           if (narrated.has(el.dataset.key) && body.classList.contains('is-live')) audio.say(`dir-${el.dataset.key}`, { delay: 500, volume: 0.9 });
-        } else if (!e.isIntersecting) el.classList.remove('is-in');
+        } else if (!e.isIntersecting) {
+          el.classList.remove('is-in');
+          if (playing && el.contains(playing.btn)) stopExchange();
+        }
       });
     },
     { rootMargin: '-38% 0px -38% 0px' }
@@ -350,6 +354,50 @@ $('.program__body').addEventListener('click', (e) => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && program.classList.contains('is-open')) setProgram(false);
 });
+
+// The staged exchanges: each line is spoken, captioned over the speaker, and acted.
+let playing = null;
+function stopExchange() {
+  if (!playing) return;
+  const p = playing;
+  clearTimeout(p.timer);
+  audio.hush();
+  stage.speak(null);
+  p.btn.classList.remove('is-playing');
+  p.btn.textContent = C.exchangeUi.play;
+  p.items.forEach((li) => li.classList.remove('is-now'));
+  clearTimeout(p.timer);
+  playing = null;
+}
+function playExchange(btn) {
+  if (playing && playing.btn === btn) return stopExchange();
+  stopExchange();
+  const key = btn.dataset.exchange;
+  const lines = C.exchanges[key];
+  const run = { btn, timer: 0, items: $$('li', btn.closest('.exchange')) };
+  playing = run;
+  btn.classList.add('is-playing');
+  btn.textContent = C.exchangeUi.stop;
+  const step = (i) => {
+    if (playing !== run) return;
+    run.items.forEach((li, n) => li.classList.toggle('is-now', n === i));
+    if (i >= lines.length) return stopExchange();
+    const [who, text] = lines[i];
+    stage.speak(who, text);
+    let done = false;
+    const next = () => {
+      if (done || playing !== run) return;
+      done = true;
+      clearTimeout(run.timer);
+      run.timer = setTimeout(() => step(i + 1), 500);
+    };
+    audio.say(`ex-${key}-${i + 1}`, { force: true, onEnd: next });
+    // If the audio cannot play, the caption still holds for a readable beat.
+    run.timer = setTimeout(next, 2200 + text.length * 80);
+  };
+  step(0);
+}
+$$('.exchange__btn').forEach((btn) => btn.addEventListener('click', () => playExchange(btn)));
 
 // A character's line plays when asked for, whether or not ambient sound is on.
 $$('.say__btn').forEach((btn) =>

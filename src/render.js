@@ -74,6 +74,13 @@ function evidence() {
          <p class="call r"><span class="call__name">${esc(e.call)}</span><span class="call__where">${esc(e.where)}</span></p>
          ${dir(e.direction)}
          <h2 class="h h--sm">${esc(e.heading)}</h2>
+         <div class="exchange r">
+           <button class="btn exchange__btn" type="button" data-exchange="${e.id}">${esc(C.exchangeUi.play)}</button>
+           <p class="exchange__note">${esc(C.exchangeUi.note)}</p>
+           <ol class="exchange__lines">${C.exchanges[e.id]
+             .map(([who, text]) => `<li><span class="exchange__who">${esc(who)}</span><span class="exchange__text">${esc(text)}</span></li>`)
+             .join('')}</ol>
+         </div>
          <p class="k r">What happens</p><p class="r">${esc(e.happens)}</p>
          <p class="k r">Why it matters</p><p class="r">${esc(e.matters)}</p>`
       )

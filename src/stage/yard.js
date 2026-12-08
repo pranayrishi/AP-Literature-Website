@@ -241,19 +241,27 @@ export function buildYard() {
   house.add(board(0.14, 2.95, 0.18, frameMat, 0.72, 2.0, 2.15));
   house.add(board(0.14, 2.95, 0.18, frameMat, 2.28, 2.0, 2.15));
   house.add(board(1.7, 0.16, 0.18, frameMat, 1.5, 3.5, 2.15));
-  house.add(box(1.24, 2.18, 0.08, doorGreen, 1.5, 1.72, 2.14, 0.012));
+  const door = new THREE.Group();
+  door.position.set(0.88, 0, 2.14);
+  door.add(box(1.24, 2.18, 0.08, doorGreen, 0.62, 1.72, 0, 0.012));
   [
     [-0.3, 2.3, 0.66],
     [0.3, 2.3, 0.66],
     [-0.3, 1.15, 0.9],
     [0.3, 1.15, 0.9],
-  ].forEach(([dx, dy, ph]) => house.add(box(0.44, ph, 0.03, doorGreen, 1.5 + dx, dy, 2.185, 0.012)));
+  ].forEach(([dx, dy, ph]) => door.add(box(0.44, ph, 0.03, doorGreen, 0.62 + dx, dy, 0.045, 0.012)));
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), mat('#c9a14a', { metalness: 0.9, roughness: 0.3 }));
+  knob.position.set(1.1, 1.72, 0.08);
+  door.add(knob);
+  house.add(door);
+  animated.door = door;
   const transom = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 0.44), glassMat);
   transom.position.set(1.5, 3.13, 2.13);
   house.add(transom);
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), mat('#c9a14a', { metalness: 0.9, roughness: 0.3 }));
-  knob.position.set(1.98, 1.72, 2.22);
-  house.add(knob);
+  // What shows when the door swings open: a lit kitchen.
+  const kitchen = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 2.18), glassMat);
+  kitchen.position.set(1.5, 1.72, 2.075);
+  house.add(kitchen);
   group.add(house);
 
   // ---------------------------------------------------------------- porch, in need of paint
@@ -445,6 +453,7 @@ export function buildYard() {
   bat.rotation.set(-0.14, 0, 0.33);
   bat.castShadow = true;
   tree.add(bat);
+  animated.bat = bat;
   group.add(tree);
 
   // ---------------------------------------------------------------- the wash line
