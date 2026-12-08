@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Building the Fence: Identity and Masculinity in August Wilson’s Fences</title>
+    <meta
+      name="description"
+      content="An AP Literature final project. Scroll to build the fence in the Maxson yard, board by board, and read what August Wilson’s play says about what it costs to be a man."
+    />
+    <meta name="theme-color" content="#12101f" />
+    <meta property="og:title" content="Building the Fence" />
+    <meta property="og:description" content="Identity and masculinity in August Wilson’s Fences. Scroll to build the fence." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="is-loading">
+    <a class="skip" href="#script">Skip to the text</a>
+
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="scrim scrim--left" aria-hidden="true"></div>
+    <div class="scrim scrim--right" aria-hidden="true"></div>
+    <div class="scrim scrim--dim" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header class="bar">
+      <a class="bar__mark" href="#hero" data-action="restart">Fences</a>
+      <div class="bar__tools">
+        <button class="bar__btn" type="button" data-action="sound" aria-pressed="false">Sound off</button>
+        <button class="bar__btn" type="button" data-action="program" aria-expanded="false" aria-controls="program">Program</button>
+      </div>
+    </header>
+
+    <main id="script"></main>
+
+    <nav class="board" aria-label="Innings">
+      <div class="board__cell board__cell--innings">
+        <span class="board__label">Inning</span>
+        <ol class="board__innings"></ol>
+      </div>
+      <div class="board__cell board__cell--now">
+        <span class="board__label">Inning</span>
+        <span class="board__now">–</span>
+      </div>
+      <div class="board__cell">
+        <span class="board__label">Strikes</span>
+        <span class="lamps" role="img" aria-label="No strikes"><i></i><i></i><i></i></span>
+      </div>
+      <div class="board__cell">
+        <span class="board__label">Boards</span>
+        <span class="board__count"><b>000</b><span class="board__of"></span></span>
+      </div>
+    </nav>
+
+    <div class="program" id="program" role="dialog" aria-modal="true" aria-label="Program" hidden>
+      <div class="program__inner">
+        <p class="program__title">Program</p>
+        <div class="program__body"></div>
+        <button class="btn btn--quiet program__close" type="button" data-action="program">Close the program</button>
+      </div>
+    </div>
+
+    <div class="walk" hidden>
+      <p class="walk__hint"></p>
+      <button class="btn" type="button" data-action="leave-walk"></button>
+    </div>
+
+    <div class="curtain" role="dialog" aria-modal="true" aria-label="Before the play begins">
+      <div class="curtain__inner">
+        <p class="curtain__direction">(House lights down.)</p>
+        <p class="curtain__count" aria-live="polite"><b>000</b> boards cut</p>
+        <div class="curtain__choices" hidden>
+          <button class="btn" type="button" data-enter="sound">Enter with sound</button>
+          <button class="btn btn--quiet" type="button" data-enter="quiet">Enter quietly</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <p style="padding: 2rem; color: #f3eee4; font-family: Georgia, serif">This project needs JavaScript to build the fence.</p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
