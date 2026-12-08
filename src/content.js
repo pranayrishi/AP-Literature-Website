@@ -43,7 +43,7 @@ export const question = {
 export const thesis = {
   direction: 'He picks up the first board.',
   label: 'Our thesis',
-  text: 'Through Troy, Cory, and Gabriel, August Wilson suggests that a manhood built only from toughness, provision, and control works like a fence: it shelters a family while it walls its builder off from the people he means to protect.',
+  text: '[Write Thesis Here]',
   turn: 'A man’s identity, the play reveals, is not finished until his strength can make room for tenderness.',
 };
 
@@ -55,9 +55,9 @@ export const evidence = [
     direction: 'Cory holds the board. Troy holds the saw. Neither looks up.',
     heading: 'A son asks to be liked and is handed a bill',
     happens:
-      'While the two of them work on the fence, Cory asks his father why he has never liked him. Troy answers with a lecture. Liking, he says, was never part of the arrangement. He feeds, clothes, and houses Cory because that is a man’s job, and Cory had better stop going through life worrying about whether people like him.',
+      '[What happens?]',
     matters:
-      'Cory asks for affection in the plainest words he has, and Troy can only answer in the vocabulary of obligation. The provider’s code has given him a way to prove love and no way to say it. The speech is also sincere: Troy believes this hard lesson is the most protective thing a Black father in 1957 can give a son. Care and injury arrive in the same sentence.',
+      '[Why it matters?]',
   },
   {
     id: 'ev-strike1',
@@ -66,9 +66,9 @@ export const evidence = [
     direction: 'Payday. The bottle goes around. Troy tells the one about his father.',
     heading: 'Manhood is inherited in a fight',
     happens:
-      'Troy tells Lyons and Bono about the sharecropper who raised him: a man who cared most about getting the cotton in, who worked his children as soon as they could walk, but who stayed when leaving would have been easier. That sense of responsibility, Troy says, is the one thing his father gave him. At fourteen he fought the man, was beaten unconscious, and walked away from home for good. He names that as the day he became a man. The scene ends with Cory furious that his father has gone to the coach and ended his football season. Troy’s answer is to call strike one.',
+      '[What happens?]',
     matters:
-      'Troy inherits two things at once: the definition (duty without tenderness) and the method (a boy becomes a man by standing up to the one before him and losing everything). Wilson places the memory and the first strike in the same scene so the audience watches the inheritance change hands. Masculinity here is taught, which means it could have been taught differently.',
+      '[Why it matters?]',
   },
   {
     id: 'ev-strike2',
@@ -77,9 +77,9 @@ export const evidence = [
     direction: 'Rose stands very still. Troy keeps talking about baseball.',
     heading: 'A marriage described as one man’s at-bat',
     happens:
-      'Troy tells Rose he is going to be a father by another woman, and explains himself in baseball terms. He came into the world already behind in the count, he says, has stood safe on first base for eighteen years, and with Alberta saw a chance to steal second. Rose answers that she has been standing in the same spot for the same eighteen years, with wants of her own that she buried in him, in ground she long ago knew was hard. When Troy grabs her arm, Cory steps in and knocks his father down. Troy calls strike two.',
+      '[What happens?]',
     matters:
-      'The ballfield metaphor turns a marriage into a solo performance: one batter, one base, nobody else on the field. Rose’s reply shows what that picture of manhood leaves out, which is that someone else was in the game the whole time. Wilson gives her the scene’s clearest thinking, so the audience measures Troy’s idea of a man against the person it erased.',
+      '[Why it matters?]',
   },
   {
     id: 'ev-strike3',
@@ -88,9 +88,9 @@ export const evidence = [
     direction: 'Troy sits on the steps, blocking them. Cory wants past.',
     heading: 'The father wins the bat and loses the yard',
     happens:
-      'Troy is drinking alone on the back steps when Cory refuses to ask his permission to pass. Cory tells him he no longer counts in this house, a house bought, he points out, with Uncle Gabriel’s injury money. Cory picks up the bat. Troy takes it from him, stands over him with it raised, and stops himself. He orders his son out and tells him his belongings will be waiting on the far side of the fence. Alone, Troy takes his batting stance and dares Death to come for him.',
+      '[What happens?]',
     matters:
-      'The scene repeats the one Troy described from his own fourteenth year, with the roles reversed. He wins the fight the way his father won, and the prize is the same: an empty yard. The fence that was meant to hold the family in now marks the line his son has been put across. Troy’s version of manhood has done exactly what it was built to do and left him with no one to protect.',
+      '[WHy it matters?]',
   },
 ];
 
@@ -104,15 +104,15 @@ export const characters = [
     rows: [
       {
         k: 'What he believes and wants',
-        v: 'Cory believes the world has changed since his father’s playing days and that a college recruiter is proof of it. More than the scholarship, he wants his father to approve of him.',
+        v: '[Answer]',
       },
       {
         k: 'The decision that defines him',
-        v: 'He keeps playing against Troy’s orders, takes the bat to his father, and leaves home. He comes back eight years later as a Marine corporal and tells Rose he will not attend the funeral; he needs to say no to Troy once. Rose answers that staying away will not make him a man. He stays, and sings his father’s old song about a dog named Blue with the half-sister he has just met.',
+        v: '[Answer]',
       },
       {
         k: 'What Wilson says through him',
-        v: 'Cory runs from one hard school of manhood straight into another: the Marines. What frees him is neither the uniform nor the refusal. It is a song, sung with a child, which is the first tender thing any Maxson man does in public. Wilson suggests a son becomes his own man by sorting the inheritance, keeping the song and setting down the bat.',
+        v: '[Answer]',
       },
     ],
   },
@@ -125,15 +125,15 @@ export const characters = [
     rows: [
       {
         k: 'What he believes and wants',
-        v: 'Wounded in the Second World War and left with a metal plate in his head, Gabriel believes he is the archangel whose trumpet will tell Saint Peter to open the gates. He wants a key of his own, and he worries that moving out has made his brother angry with him.',
+        v: '[Answer]',
       },
       {
         k: 'How others see him',
-        v: 'Soldiering is the most traditional proof of manhood there is, and it leaves Gabriel unable to perform any part of the role. The neighborhood treats him as a child, the police arrest him for disturbing the peace, and Troy, who built the house with Gabriel’s three-thousand-dollar settlement, signs the paper that sends him to a hospital.',
+        v: '[Answer]',
       },
       {
         k: 'What Wilson says through him',
-        v: 'Gabriel has no pride to defend and nothing to win. In the last moments of the play his trumpet makes no sound, so he dances and cries out instead, and the heavens open. Wilson hands the play’s single act of grace to the one man who stands entirely outside the code, and so asks what all the others have been guarding.',
+        v: '[Answer]',
       },
     ],
   },
