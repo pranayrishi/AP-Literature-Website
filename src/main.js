@@ -43,10 +43,13 @@ const at = (key) => keys.indexOf(key);
 const audio = createAudio();
 const countEl = $('.board__count b');
 let stage;
+const tallyEl = $('.curtain__count b');
 try {
-  stage = createStage($('#stage'), {
+  stage = await createStage($('#stage'), {
     labelRoot: $('#labels'),
     calm,
+    quality: query.get('q') || undefined,
+    onProgress: (p) => (tallyEl.textContent = String(Math.round(p * 100)).padStart(3, '0')),
     onBoards(hung, total, up) {
       countEl.textContent = String(hung).padStart(3, '0');
       if (up && body.classList.contains('is-live')) audio.hammer(0.7 + Math.random() * 0.5);
@@ -193,13 +196,12 @@ gsap.ticker.add(() => {
   stage.setIndex(idx);
   const s = stage.state;
   const lit = P.intro;
-  const fade = 1 - 0.3 * (s.glory || 0);
   if (portrait) {
     root.setProperty('--scrim-l', (Math.abs(s.side) * lit).toFixed(3));
     root.setProperty('--scrim-r', '0');
   } else {
-    root.setProperty('--scrim-l', (clamp(-s.side) * lit * fade).toFixed(3));
-    root.setProperty('--scrim-r', (clamp(s.side) * lit * fade).toFixed(3));
+    root.setProperty('--scrim-l', (clamp(-s.side) * lit).toFixed(3));
+    root.setProperty('--scrim-r', (clamp(s.side) * lit).toFixed(3));
   }
   root.setProperty('--scrim-c', (s.dim * lit).toFixed(3));
   updateBoard(clamp(idx, 0, sections.length - 1));
@@ -395,6 +397,7 @@ function enter(withSound, instant = false) {
   gsap.set(chars, { yPercent: -125, rotation: (i) => [-9, 7, -5, 8, -7, 6][i % 6] });
 
   const tl = gsap.timeline({ onUpdate: paint });
+  window.__intro = tl;
   tl.to(curtain, { autoAlpha: 0, duration: 1.6, ease: 'power2.out', onComplete: () => curtain.remove() }, 0)
     // Three cues: key, fill, porch bulb.
     .to(rig, { key: 0.75, duration: 0.07 }, 0.45)
@@ -437,8 +440,7 @@ async function boot() {
   }
 
   // Count the lumber, then offer the two ways in.
-  const tally = { n: 0 };
-  const tallyEl = $('.curtain__count b');
+  const tally = { n: 100 };
   const choices = $('.curtain__choices');
   const total = stage.count || 113;
   gsap.to(tally, {

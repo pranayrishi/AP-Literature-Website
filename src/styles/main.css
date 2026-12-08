@@ -362,7 +362,7 @@ main {
   padding: 30vh var(--gutter) 34vh;
 }
 .scene__inner {
-  width: min(100%, 33rem);
+  width: min(100%, 33rem, 41vw);
 }
 .scene--left .scene__inner {
   margin-right: auto;
@@ -374,7 +374,7 @@ main {
   margin-inline: auto;
 }
 .scene--wide .scene__inner {
-  width: min(100%, 37rem);
+  width: min(100%, 37rem, 44vw);
 }
 .scene--full .scene__inner {
   width: min(100%, 74rem);
@@ -1153,7 +1153,7 @@ body:not(.is-live) .board {
 }
 .curtain__direction {
   font-style: italic;
-  font-size: 1.35em;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
   color: var(--pine);
 }
 .curtain__count {

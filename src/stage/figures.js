@@ -1,5 +1,13 @@
 import * as THREE from 'three';
-import { toon, lerp, clamp, easeInOutCubic } from './util.js';
+import { lerp, clamp, easeInOutCubic } from './util.js';
+
+// Lacquered paint over turned wood, like a toy that has been handled for years.
+const paints = new Map();
+function paint(color, extra = {}) {
+  const key = color + JSON.stringify(extra);
+  if (!paints.has(key)) paints.set(key, new THREE.MeshPhysicalMaterial({ color, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.28, ...extra }));
+  return paints.get(key);
+}
 
 // The cast, as painted wooden pegs a director would push around a set model.
 const CAST = {
@@ -25,12 +33,13 @@ function peg(def) {
     [r * 0.3, h * 0.735],
     [0, h * 0.74],
   ].map(([x, y]) => new THREE.Vector2(x, y));
-  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), toon(def.body));
+  const profile = [pts[0], pts[1], ...new THREE.SplineCurve(pts.slice(1)).getPoints(36)];
+  const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 40), paint(def.body));
   body.castShadow = true;
   body.receiveShadow = true;
   g.add(body);
   const hr = r * 0.6;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(hr, 18, 14), toon(def.head));
+  const head = new THREE.Mesh(new THREE.SphereGeometry(hr, 32, 24), paint(def.head, { roughness: 0.5, clearcoat: 0.35 }));
   head.position.y = h * 0.74 + hr * 0.78;
   head.castShadow = true;
   g.add(head);
@@ -56,50 +65,50 @@ function accessorize(key, g, def) {
     return mesh;
   };
   if (key === 'troy' || key === 'bono') {
-    const cap = add(new THREE.Mesh(new THREE.CylinderGeometry(hr * 0.98, hr * 1.04, hr * 0.5, 16), toon(key === 'troy' ? '#22344b' : '#3b3029')));
+    const cap = add(new THREE.Mesh(new THREE.CylinderGeometry(hr * 0.98, hr * 1.04, hr * 0.5, 16), paint(key === 'troy' ? '#22344b' : '#3b3029')));
     cap.position.set(0, head.position.y + hr * 0.62, 0);
-    const brim = add(new THREE.Mesh(new THREE.BoxGeometry(hr * 1.5, 0.04, hr * 0.9), toon(key === 'troy' ? '#22344b' : '#3b3029')));
+    const brim = add(new THREE.Mesh(new THREE.BoxGeometry(hr * 1.5, 0.04, hr * 0.9), paint(key === 'troy' ? '#22344b' : '#3b3029')));
     brim.position.set(0, head.position.y + hr * 0.42, hr * 0.9);
   }
   if (key === 'cory') {
-    const band = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.76, 0.05, 6, 24), toon('#e2b44a')));
+    const band = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.76, 0.05, 6, 24), paint('#e2b44a')));
     band.rotation.x = Math.PI / 2;
     band.position.y = h * 0.5;
-    const band2 = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.84, 0.035, 6, 24), toon('#e2b44a')));
+    const band2 = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.84, 0.035, 6, 24), paint('#e2b44a')));
     band2.rotation.x = Math.PI / 2;
     band2.position.y = h * 0.42;
   }
   if (key === 'rose') {
-    const apron = add(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.93, r * 1.2, h * 0.36, 20, 1, true, -0.9, 1.8), toon('#efe3cf', { side: THREE.DoubleSide })));
+    const apron = add(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.93, r * 1.2, h * 0.36, 20, 1, true, -0.9, 1.8), paint('#efe3cf', { side: THREE.DoubleSide })));
     apron.position.set(0, h * 0.2, 0.012);
-    const tie = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.88, 0.028, 6, 24), toon('#efe3cf')));
+    const tie = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.88, 0.028, 6, 24), paint('#efe3cf')));
     tie.rotation.x = Math.PI / 2;
     tie.position.y = h * 0.385;
-    const bun = add(new THREE.Mesh(new THREE.SphereGeometry(hr * 0.48, 10, 8), toon('#231815')));
+    const bun = add(new THREE.Mesh(new THREE.SphereGeometry(hr * 0.48, 10, 8), paint('#231815')));
     bun.position.set(0, head.position.y + hr * 0.5, -hr * 0.82);
   }
   if (key === 'gabriel') {
-    const brass = toon('#e0a93c');
+    const brass = paint('#e0a93c', { metalness: 0.9, roughness: 0.28, clearcoat: 0 });
     const tube = add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.6, 8), brass));
     tube.rotation.x = Math.PI / 2 - 0.25;
     tube.position.set(r * 0.2, h * 0.6, r * 0.75);
-    const bell = add(new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.26, 12, 1, true), toon('#e0a93c', { side: THREE.DoubleSide })));
+    const bell = add(new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.26, 12, 1, true), paint('#e0a93c', { side: THREE.DoubleSide, metalness: 0.9, roughness: 0.28, clearcoat: 0 })));
     bell.rotation.x = -Math.PI / 2 - 0.25;
     bell.position.set(r * 0.2, h * 0.6 + 0.1, r * 0.75 + 0.38);
-    const strap = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, 0.022, 5, 24), toon('#3a2a1c')));
+    const strap = add(new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, 0.022, 5, 24), paint('#3a2a1c')));
     strap.rotation.set(Math.PI / 2, 0.5, 0);
     strap.position.y = h * 0.55;
   }
   if (key === 'lyons') {
-    const brim = add(new THREE.Mesh(new THREE.CylinderGeometry(hr * 1.5, hr * 1.5, 0.035, 20), toon('#2a1c2c')));
+    const brim = add(new THREE.Mesh(new THREE.CylinderGeometry(hr * 1.5, hr * 1.5, 0.035, 20), paint('#2a1c2c')));
     brim.position.y = head.position.y + hr * 0.6;
-    const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(hr * 0.8, hr * 0.9, hr * 0.7, 16), toon('#2a1c2c')));
+    const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(hr * 0.8, hr * 0.9, hr * 0.7, 16), paint('#2a1c2c')));
     crown.position.y = head.position.y + hr * 0.95;
     g.userData.top += 0.12;
   }
   if (key === 'raynell') {
     [-1, 1].forEach((s) => {
-      const puff = add(new THREE.Mesh(new THREE.SphereGeometry(hr * 0.5, 8, 6), toon('#231815')));
+      const puff = add(new THREE.Mesh(new THREE.SphereGeometry(hr * 0.5, 8, 6), paint('#231815')));
       puff.position.set(s * hr * 0.85, head.position.y + hr * 0.55, -hr * 0.1);
     });
   }

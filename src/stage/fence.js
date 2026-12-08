@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rng, toon, clamp, lerp, easeOutBack, easeOutBounce, easeOutCubic } from './util.js';
+import { rng, wood, board, clamp, lerp, easeOutBack, easeOutBounce, easeOutCubic } from './util.js';
 
 // The fence is one function of a single number, `build`, from 0 (bare yard) to 1 (gate hung).
 // Scrolling forward raises posts, slides rails in and drops pickets; scrolling back undoes it.
@@ -77,13 +77,46 @@ export function buildFence() {
   pickets.sort((a, b) => a.at - b.at);
 
   // ---- geometry ----
-  const pine = toon('#ffffff');
-  const postGeo = new THREE.BoxGeometry(0.15, 1.8, 0.15);
+  // Every picket, post and rail is cut from the same pine photograph; a per-instance
+  // offset slides each one onto a different plank so no two boards match.
+  const perPlank = (material) => {
+    const m = material.clone();
+    m.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute vec2 aPlank;')
+        .replace(
+          '#include <uv_vertex>',
+          `#include <uv_vertex>
+          #ifdef USE_MAP
+            vMapUv += aPlank;
+          #endif
+          #ifdef USE_BUMPMAP
+            vBumpMapUv += aPlank;
+          #endif
+          #ifdef USE_ROUGHNESSMAP
+            vRoughnessMapUv += aPlank;
+          #endif`
+        );
+    };
+    return m;
+  };
+  const plankAttr = (count) => {
+    const a = new Float32Array(count * 2);
+    for (let i = 0; i < count; i++) {
+      a[i * 2] = rand();
+      a[i * 2 + 1] = Math.floor(rand() * 8) / 8;
+    }
+    return new THREE.InstancedBufferAttribute(a, 2);
+  };
+
+  const postGeo = board(0.15, 1.8, 0.15, null).geometry;
   postGeo.translate(0, 0.9, 0);
-  const postMesh = new THREE.InstancedMesh(postGeo, toon('#c7a873'), posts.length);
-  const railGeo = new THREE.BoxGeometry(1, 0.1, 0.05);
+  postGeo.setAttribute('aPlank', plankAttr(posts.length));
+  const postMesh = new THREE.InstancedMesh(postGeo, perPlank(wood('#e2c79a', 0.95)), posts.length);
+  const railGeo = board(1, 0.1, 0.05, null).geometry;
   railGeo.translate(0.5, 0, 0);
-  const railMesh = new THREE.InstancedMesh(railGeo, toon('#cfb27e'), rails.length);
+  railGeo.setAttribute('aPlank', plankAttr(rails.length));
+  const railMesh = new THREE.InstancedMesh(railGeo, perPlank(wood('#ead2a4', 0.95)), rails.length);
 
   const W = 0.2;
   const H = 1.5;
@@ -94,12 +127,20 @@ export function buildFence() {
   shape.lineTo(0, H);
   shape.lineTo(-W / 2, H - 0.13);
   shape.closePath();
-  const picketGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.032, bevelEnabled: false });
-  picketGeo.translate(0, 0, -0.016);
-  const picketMesh = new THREE.InstancedMesh(picketGeo, pine, pickets.length);
+  const picketGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.026, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 1 });
+  picketGeo.translate(0, 0, -0.013);
+  {
+    // Grain runs up the picket; its width spans one plank of the photograph.
+    const pos = picketGeo.attributes.position;
+    const uv = picketGeo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getY(i) * 0.2, ((pos.getX(i) / W + 0.5) * 0.84 + 0.08) / 8);
+  }
+  const gateGeo = picketGeo.clone();
+  picketGeo.setAttribute('aPlank', plankAttr(pickets.length));
+  const picketMesh = new THREE.InstancedMesh(picketGeo, perPlank(wood('#ffffff', 0.92)), pickets.length);
   const c = new THREE.Color();
   pickets.forEach((p, i) => {
-    c.set(p.grey ? '#cfc3a8' : '#e6cb95').multiplyScalar(p.tone);
+    c.set(p.grey ? '#d9d2c2' : '#fff0d0').multiplyScalar(p.tone);
     picketMesh.setColorAt(i, c);
   });
   [postMesh, railMesh, picketMesh].forEach((m) => {
@@ -113,27 +154,31 @@ export function buildFence() {
   const gate = new THREE.Group();
   gate.position.set(GATE.x0 + 0.09, 0, GATE.z);
   const gw = GATE.x1 - GATE.x0 - 0.18;
-  const gatePine = toon('#ecd3a0');
+  const gatePine = wood('#fff3da', 0.9);
   for (let i = 0; i < 5; i++) {
-    const p = new THREE.Mesh(picketGeo, gatePine);
+    const g = gateGeo.clone();
+    const uv = g.attributes.uv;
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) + i * 0.17, uv.getY(k) + ((i * 3) % 8) / 8);
+    const p = new THREE.Mesh(g, gatePine);
     p.position.set(0.14 + (i * (gw - 0.28)) / 4, 0.12, 0.075);
     p.scale.y = 0.97 + (i % 2) * 0.04;
     p.castShadow = true;
+    p.receiveShadow = true;
     gate.add(p);
   }
-  [0.5, 1.22].forEach((y) => {
-    const r = new THREE.Mesh(new THREE.BoxGeometry(gw, 0.1, 0.05), toon('#cfb27e'));
-    r.position.set(gw / 2, y, 0.03);
-    r.castShadow = true;
-    gate.add(r);
-  });
-  const brace = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(gw, 0.72), 0.08, 0.04), toon('#cfb27e'));
-  brace.position.set(gw / 2, 0.86, 0.035);
+  [0.5, 1.22].forEach((y) => gate.add(board(gw, 0.1, 0.05, gatePine, gw / 2, y, 0.03)));
+  const brace = board(Math.hypot(gw, 0.72), 0.08, 0.04, gatePine, gw / 2, 0.86, 0.035);
   brace.rotation.z = Math.atan2(0.72, gw);
   gate.add(brace);
-  const latch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.04), toon('#2b2b2e'));
+  const iron = new THREE.MeshStandardMaterial({ color: '#2b2b2e', metalness: 0.8, roughness: 0.45 });
+  const latch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.04), iron);
   latch.position.set(gw - 0.05, 1.0, 0.11);
   gate.add(latch);
+  [0.5, 1.22].forEach((y) => {
+    const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.02), iron);
+    hinge.position.set(0.06, y, 0.1);
+    gate.add(hinge);
+  });
   group.add(gate);
 
   const count = pickets.length + 5;

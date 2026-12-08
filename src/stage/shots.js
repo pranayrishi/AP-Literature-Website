@@ -24,6 +24,7 @@ const base = {
   pool: col('#4a3350'),
   motes: 0.55,
   exposure: 1.0,
+  env: 0.55,
 };
 const L = (o) => ({ ...base, ...o });
 
@@ -49,6 +50,7 @@ export const light = {
     window: 1,
     pool: col('#33284a'),
     motes: 0.7,
+    env: 0.36,
   }),
   night: L({
     skyTop: col('#05050d'),
@@ -70,6 +72,7 @@ export const light = {
     window: 0.9,
     pool: col('#161a33'),
     motes: 0.25,
+    env: 0.1,
   }),
   moon: L({
     skyTop: col('#090c21'),
@@ -91,6 +94,7 @@ export const light = {
     window: 0.8,
     pool: col('#1e2547'),
     motes: 0.2,
+    env: 0.2,
   }),
   inside: L({
     skyTop: col('#08070f'),
@@ -112,6 +116,7 @@ export const light = {
     window: 1.1,
     pool: col('#20182c'),
     motes: 0.8,
+    env: 0.26,
   }),
   outside: L({
     skyTop: col('#070a1c'),
@@ -133,6 +138,7 @@ export const light = {
     window: 1.25,
     pool: col('#1a2040'),
     motes: 0.15,
+    env: 0.15,
   }),
   predawn: L({
     skyTop: col('#0f1738'),
@@ -154,6 +160,7 @@ export const light = {
     window: 0.6,
     pool: col('#2c2f58'),
     motes: 0.3,
+    env: 0.3,
   }),
   dawn: L({
     skyTop: col('#33508e'),
@@ -175,6 +182,7 @@ export const light = {
     window: 0.3,
     pool: col('#5a4a66'),
     motes: 0.6,
+    env: 0.7,
   }),
   glory: L({
     skyTop: col('#7da2d6'),
@@ -197,6 +205,7 @@ export const light = {
     pool: col('#9a86a0'),
     motes: 1,
     exposure: 1.0,
+    env: 0.95,
   }),
 };
 
@@ -466,22 +475,22 @@ export const shots = [
   },
   {
     key: 'finale',
-    cam: { t: [1.6, 1.2, 2.6], az: 2.3, el: 0.3, d: 12.5 },
+    cam: { t: [1.2, 1.2, 1.0], az: 0.32, el: 0.22, d: 16.5 },
     side: -1,
     L: light.dawn,
     build: 1,
     cast: {
-      rose: [-0.6, -0.4, 0],
-      lyons: [-1.8, 0.6, 0.2],
-      cory: [0.6, 0.6, 0],
-      raynell: [-0.2, 1.5, 0.1],
-      gabriel: [2.0, 3.4, 0],
+      rose: [0.4, -0.5, 0.15],
+      lyons: [-1.0, 0.2, 0.3],
+      cory: [1.7, 0.4, 0],
+      raynell: [0.9, 1.3, 0.1],
+      gabriel: [3.3, 3.7, -0.5],
     },
-    spot: [2.0, 3.4, 0],
+    spot: [3.3, 3.7, 0],
     chalk: 0,
     dim: 0,
     alt: {
-      cam: { t: [1.9, 1.2, 4.0], az: 2.55, el: 0.2, d: 9 },
+      cam: { t: [1.6, 1.2, 1.6], az: 0.1, el: 0.17, d: 13 },
       L: light.glory,
     },
   },
@@ -492,11 +501,11 @@ export const shots = [
     L: light.glory,
     build: 1,
     cast: {
-      rose: [-0.6, -0.4, 0],
-      lyons: [-1.8, 0.6, 0.2],
-      cory: [0.6, 0.6, 0],
-      raynell: [-0.2, 1.5, 0.1],
-      gabriel: [2.0, 3.4, 0],
+      rose: [0.4, -0.5, 0.15],
+      lyons: [-1.0, 0.2, 0.3],
+      cory: [1.7, 0.4, 0],
+      raynell: [0.9, 1.3, 0.1],
+      gabriel: [3.3, 3.7, -0.5],
     },
     spot: [0, 0, 0],
     chalk: 0,
