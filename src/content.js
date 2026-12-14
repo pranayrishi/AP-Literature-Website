@@ -1,6 +1,7 @@
 // The group's writing lives in group.json, taken as written from the project worksheet.
 // This file only arranges it into scenes and holds the short labels of the interface.
 import G from './group.json';
+import D from './dialogue.json';
 
 export const project = {
   play: 'Fences',
@@ -150,12 +151,20 @@ const spoken = [
   ['fence-inside', 'troy', G.fence.firstEvidence],
   ['fence-outside', 'troy', G.fence.secondEvidence],
 ];
+// dialogue.json may place more lines around the quoted one. Lines the group has not
+// typed in yet are left out, so a scene always has at least its quoted line.
 export const exchanges = Object.fromEntries(
   spoken
-    .map(([key, who, text]) => [key, { who, text: quoted(text), page: pageAfterQuote(text) }])
-    .filter(([, line]) => line.text)
+    .map(([key, who, text]) => {
+      const own = { who, text: quoted(text), page: pageAfterQuote(text), file: `quote-${key}` };
+      const lines = (D[key] || [{ quoted: true }])
+        .map((l, n) => (l.quoted ? own : { who: l.who, text: (l.text || '').trim(), page: l.page || '', file: `line-${key}-${n + 1}` }))
+        .filter((l) => l.text);
+      return [key, lines.length ? lines : [own]];
+    })
+    .filter(([, lines]) => lines[0].text)
 );
-export const exchangeUi = { play: 'Hear the line', stop: 'Stop', note: 'Quoted from the play' };
+export const exchangeUi = { play: 'Hear the line', playMany: 'Play the scene', stop: 'Stop', note: 'Quoted from the play' };
 
 export const credits = {
   heading: 'Credits',

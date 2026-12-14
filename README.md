@@ -21,6 +21,8 @@ The group's writing is in [`src/group.json`](src/group.json), taken as written f
 
 Each evidence scene and each side of the fence has one spoken line: the line from the play that the group quotes in that part of its writing. The audio files are in `public/voice` (`quote-<scene>.mp3`) and are synthesized with the open-source Kokoro model. To use your own recordings, save them over the files with the same names.
 
+To turn a single line into a short exchange, open [`src/dialogue.json`](src/dialogue.json) and type the extra lines from the book into the empty `"text"` slots for that scene. Lines play in the order listed, each over the figure who speaks it. A typed line is read by the device's built-in voice unless you add a recording named `line-<scene>-<number>.mp3` (for example `line-ev-1-1.mp3` for the first line of Moment 1).
+
 ## How it is put together
 
 | Path | What it does |

@@ -348,7 +348,7 @@ function stopExchange() {
   audio.hush();
   stage.speak(null);
   p.btn.classList.remove('is-playing');
-  p.btn.textContent = C.exchangeUi.play;
+  p.btn.textContent = p.btn.dataset.label;
   p.items.forEach((li) => li.classList.remove('is-now'));
   clearTimeout(p.timer);
   playing = null;
@@ -357,8 +357,7 @@ function playExchange(btn) {
   if (playing && playing.btn === btn) return stopExchange();
   stopExchange();
   const key = btn.dataset.exchange;
-  const quote = C.exchanges[key];
-  const lines = [[quote.who, quote.text]];
+  const lines = C.exchanges[key];
   const run = { btn, timer: 0, items: $$('li', btn.closest('.exchange')) };
   playing = run;
   btn.classList.add('is-playing');
@@ -367,7 +366,7 @@ function playExchange(btn) {
     if (playing !== run) return;
     run.items.forEach((li, n) => li.classList.toggle('is-now', n === i));
     if (i >= lines.length) return stopExchange();
-    const [who, text] = lines[i];
+    const { who, text, file } = lines[i];
     stage.speak(who, text);
     let done = false;
     const next = () => {
@@ -376,9 +375,9 @@ function playExchange(btn) {
       clearTimeout(run.timer);
       run.timer = setTimeout(() => step(i + 1), 500);
     };
-    audio.say(`quote-${key}`, { force: true, onEnd: next });
+    audio.say(file, { force: true, onEnd: next, text, who });
     // If the audio cannot play, the caption still holds for a readable beat.
-    run.timer = setTimeout(next, 2200 + text.length * 80);
+    run.timer = setTimeout(next, 3000 + text.length * 95);
   };
   step(0);
 }

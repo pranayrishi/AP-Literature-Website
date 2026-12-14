@@ -1,0 +1,28 @@
+{
+  "_how": "Each scene plays its lines in order. To add a line, type it between the quotation marks after \"text\", exactly as it appears in your book. A line left empty is skipped. An entry with \"quoted\": true is the line already quoted in the worksheet for that scene, so leave it as it is. \"who\" can be troy, cory, lyons, bono or rose, and must be someone standing in that scene.",
+  "ev-1": [
+    { "who": "cory", "text": "", "page": "39" },
+    { "who": "troy", "text": "", "page": "39" },
+    { "who": "troy", "quoted": true }
+  ],
+  "ev-2": [
+    { "who": "lyons", "text": "", "page": "52" },
+    { "who": "troy", "text": "", "page": "53" },
+    { "who": "troy", "quoted": true }
+  ],
+  "ev-3": [
+    { "who": "troy", "text": "", "page": "19" },
+    { "who": "lyons", "quoted": true },
+    { "who": "lyons", "text": "", "page": "20" }
+  ],
+  "ev-4": [
+    { "who": "troy", "text": "", "page": "86" },
+    { "who": "cory", "quoted": true },
+    { "who": "troy", "text": "", "page": "88" }
+  ],
+  "fence-inside": [{ "who": "troy", "quoted": true }],
+  "fence-outside": [
+    { "who": "cory", "text": "", "page": "91" },
+    { "who": "troy", "quoted": true }
+  ]
+}

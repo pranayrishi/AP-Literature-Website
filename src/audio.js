@@ -129,8 +129,22 @@ export function createAudio() {
   // Spoken clips: the narrator's stage directions and the characters' lines.
   let speaking = null;
   let sayTimer = 0;
+  // Lines without a recording are read by the device's own voice, pitched by speaker.
+  const pitch = { troy: [0.6, 0.9], cory: [1, 1], lyons: [0.85, 0.95], bono: [0.7, 0.9], rose: [1.4, 1] };
+  function readAloud(text, who, onStart, onEnd) {
+    const synth = window.speechSynthesis;
+    if (!synth || !text) return onEnd && onEnd();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = synth.getVoices().filter((v) => v.lang && v.lang.startsWith('en'));
+    u.voice = voices.find((v) => v.lang === 'en-US') || voices[0] || null;
+    [u.pitch, u.rate] = pitch[who] || [1, 1];
+    u.onstart = () => onStart && onStart();
+    u.onend = u.onerror = () => onEnd && onEnd();
+    synth.speak(u);
+  }
   function hush() {
     clearTimeout(sayTimer);
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
     if (speaking) {
       const clip = speaking;
       speaking = null;
@@ -138,7 +152,7 @@ export function createAudio() {
       clip.dispatchEvent(new Event('ended'));
     }
   }
-  function say(file, { force = false, delay = 0, volume = 1, onStart, onEnd } = {}) {
+  function say(file, { force = false, delay = 0, volume = 1, onStart, onEnd, text, who } = {}) {
     if (!on && !force) return;
     hush();
     sayTimer = setTimeout(() => {
@@ -149,7 +163,13 @@ export function createAudio() {
         onEnd && onEnd();
       });
       speaking = clip;
-      clip.play().then(() => onStart && onStart(), () => onEnd && onEnd());
+      clip.play().then(
+        () => onStart && onStart(),
+        () => {
+          if (speaking === clip) speaking = null;
+          readAloud(text, who, onStart, onEnd);
+        }
+      );
     }, delay);
   }
 

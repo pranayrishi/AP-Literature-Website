@@ -11,12 +11,17 @@ const rows = (list) =>
 
 // A line the group quotes from the play, spoken by the figure in the yard.
 const line = (key) => {
-  const x = C.exchanges[key];
-  if (!x) return '';
+  const lines = C.exchanges[key];
+  if (!lines) return '';
+  const pages = [...new Set(lines.map((l) => Number(l.page)).filter(Boolean))].sort((a, b) => a - b);
+  const cite = !pages.length ? '' : pages.length === 1 ? `, p. ${pages[0]}` : `, pp. ${pages[0]}-${pages[pages.length - 1]}`;
+  const label = lines.length > 1 ? C.exchangeUi.playMany : C.exchangeUi.play;
   return `<div class="exchange r">
-     <button class="btn exchange__btn" type="button" data-exchange="${key}">${esc(C.exchangeUi.play)}</button>
-     <p class="exchange__note">${esc(C.exchangeUi.note)}${x.page ? `, p. ${esc(x.page)}` : ''}</p>
-     <ol class="exchange__lines"><li><span class="exchange__who">${esc(x.who)}</span><span class="exchange__text">“${esc(x.text)}”</span></li></ol>
+     <button class="btn exchange__btn" type="button" data-exchange="${key}" data-label="${esc(label)}">${esc(label)}</button>
+     <p class="exchange__note">${esc(C.exchangeUi.note)}${cite}</p>
+     <ol class="exchange__lines">${lines
+       .map((l) => `<li><span class="exchange__who">${esc(l.who)}</span><span class="exchange__text">“${esc(l.text)}”</span></li>`)
+       .join('')}</ol>
    </div>`;
 };
 
