@@ -1424,3 +1424,54 @@ body:not(.is-live) .board {
     animation: none;
   }
 }
+
+/* The concepts table: four columns on a wide screen, stacked cards on a phone. */
+.grid {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--chalk-3);
+}
+.grid__row {
+  display: grid;
+  grid-template-columns: 0.75fr 1.15fr 1.15fr 1.6fr;
+  gap: 1.5rem;
+  padding: 1rem 0 1.05rem;
+  border-bottom: 1px solid var(--chalk-3);
+}
+.js .scene .grid__row.r {
+  margin-top: 0;
+}
+.grid__row--head span {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chalk-2);
+}
+.grid__row [role='rowheader'] {
+  font-style: italic;
+  color: var(--porch);
+}
+@media (max-width: 820px) {
+  .grid__row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .grid__row--head {
+    display: none;
+  }
+  .grid__row [role='rowheader'] {
+    font-size: 1.2em;
+  }
+  .grid__row [role='cell']::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--chalk-2);
+  }
+}

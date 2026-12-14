@@ -3,7 +3,7 @@
 An AP Literature final project on August Wilson's *Fences*.
 Topic 7: Identity and Masculinity.
 
-The site is a set model of the Maxson yard. Scrolling builds the fence one board at a time while the nine "innings" work through the project: the question and thesis, the evidence, the characters, Troy's contradiction, Wilson's craft, the two sides of the fence, the real-world connection, the FRQ 3 paragraph, and our individual reflections. At the end, the gate opens.
+The site is a model of the Maxson yard. Scrolling builds the fence one board at a time while the page works through the project worksheet: introduction and central argument, evidence, character analysis, character complexity, dramatic and literary choices, the fence, the FRQ 3 paragraph, and the individual reflections. At the end, the gate opens.
 
 ## Run it
 
@@ -15,29 +15,24 @@ npm run build    # production build in dist/
 
 ## Edit the words
 
-Every sentence on the site is in [`src/content.js`](src/content.js). Change the text there and the page follows.
+The group's writing is in [`src/group.json`](src/group.json), taken as written from the project worksheet. Change the text there and the page follows. [`src/content.js`](src/content.js) arranges it into scenes and holds the short interface labels.
 
-- Group names and class period: `project.members` and `project.classPeriod`
-- Individual reflections: `reflection.responses` (one entry per person, three answers each)
+## Voices
 
-## Use your own voices
-
-The narrator and the four character lines are audio files in `public/voice`. They are synthesized with the open-source Kokoro model. To use your own recordings, record each line and save it over the file with the same name:
-
-- `line-troy.mp3`, `line-cory.mp3`, `line-rose.mp3`, `line-gabriel.mp3` (the text of each is in `voice.lines` in `src/content.js`)
-- `dir-<section>.mp3` for the narrator's stage directions, and `closing.mp3` for the last line
+Each evidence scene and each side of the fence has one spoken line: the line from the play that the group quotes in that part of its writing. The audio files are in `public/voice` (`quote-<scene>.mp3`) and are synthesized with the open-source Kokoro model. To use your own recordings, save them over the files with the same names.
 
 ## How it is put together
 
 | Path | What it does |
 | --- | --- |
-| `src/content.js` | All copy |
+| `src/group.json` | The group's writing |
+| `src/content.js` | Arranges the writing into scenes; interface labels |
 | `src/render.js` | Turns the copy into page sections |
 | `src/main.js` | Scroll, scoreboard, interactions, opening and closing sequences |
 | `src/stage/shots.js` | One camera position, light, and blocking per section |
 | `src/stage/yard.js` | The house, porch, tree and props |
 | `src/stage/fence.js` | The fence, as a function of scroll |
-| `src/stage/figures.js` | The peg figures |
+| `src/stage/figures.js` | The figures |
 | `src/stage/sky.js` | Sky, skyline, dust, and the light behind the gate |
 | `src/audio.js` | Sound effects and voice playback (off unless you turn it on) |
 | `public/textures` | Pine and brick photographs from the three.js examples library |

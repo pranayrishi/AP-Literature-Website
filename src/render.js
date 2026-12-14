@@ -1,21 +1,24 @@
 import * as C from './content.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const dir = (s) => `<p class="direction r">(${esc(s)})</p>`;
 const paras = (list, cls = 'r') => list.map((p) => `<p class="${cls}">${esc(p)}</p>`).join('');
 const inning = (n) => {
   const i = C.innings.find((x) => x.n === n);
-  return `<p class="inning r"><span class="inning__n" aria-hidden="true">${n}</span><span class="inning__name"><span class="vh">Inning ${n}: </span>${esc(i.name)}</span></p>`;
+  return `<p class="inning r"><span class="inning__n" aria-hidden="true">${n}</span><span class="inning__name"><span class="vh">Part ${n}: </span>${esc(i.name)}</span></p>`;
 };
 const rows = (list) =>
   `<dl class="rows">${list.map((r) => `<div class="row r"><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl>`;
 
-const say = (who, name) =>
-  `<figure class="say r">
-     <button class="say__btn" type="button" data-say="${who}" aria-label="Hear ${esc(name)}’s line"><span class="say__icon" aria-hidden="true"></span></button>
-     <blockquote class="say__text">${esc(C.voice.lines[who])}</blockquote>
-     <figcaption class="say__by">${esc(name.split(' ')[0])}, ${esc(C.voice.caption)}</figcaption>
-   </figure>`;
+// A line the group quotes from the play, spoken by the figure in the yard.
+const line = (key) => {
+  const x = C.exchanges[key];
+  if (!x) return '';
+  return `<div class="exchange r">
+     <button class="btn exchange__btn" type="button" data-exchange="${key}">${esc(C.exchangeUi.play)}</button>
+     <p class="exchange__note">${esc(C.exchangeUi.note)}${x.page ? `, p. ${esc(x.page)}` : ''}</p>
+     <ol class="exchange__lines"><li><span class="exchange__who">${esc(x.who)}</span><span class="exchange__text">“${esc(x.text)}”</span></li></ol>
+   </div>`;
+};
 
 const scene = (key, side, inn, body, extra = '') =>
   `<section class="scene scene--${side} ${extra}" id="${key}" data-key="${key}" data-inning="${inn}"><div class="scene__inner">${body}</div></section>`;
@@ -25,11 +28,10 @@ function hero() {
     'hero',
     'center',
     0,
-    `<p class="hero__direction">(${esc(C.hero.direction)})</p>
-     <h1 class="hero__title" aria-label="${esc(C.project.play)}">${esc(C.project.play)}</h1>
+    `<h1 class="hero__title" aria-label="${esc(C.project.play)}">${esc(C.project.play)}</h1>
      <p class="hero__sub">${esc(C.project.title)}</p>
      <p class="hero__topic">${esc(C.project.topic)} in ${esc(C.project.author)}’s play</p>
-     <p class="hero__by">${C.project.members.map(esc).join(', ')}<br>${esc(C.project.course)}, ${esc(C.project.classPeriod)}</p>
+     <p class="hero__by">${C.project.members.map(esc).join(', ')}<br>${esc(C.project.course)}</p>
      <p class="hero__cue"><span class="hero__cue-line" aria-hidden="true"></span>${esc(C.hero.cue)}</p>`,
     'scene--hero'
   );
@@ -41,26 +43,41 @@ function question() {
     'question',
     'left',
     1,
-    `${inning(1)}${dir(q.direction)}
+    `${inning(1)}
+     <p class="k r">${esc(q.topicLabel)}</p>
      <h2 class="h">${esc(q.heading)}</h2>
-     <p class="k r">Our assigned question</p>
-     <p class="lede r">${esc(q.assigned)}</p>
-     <p class="k r">Why it matters to the play</p>
+     <p class="k r">${esc(q.centralLabel)}</p>
+     <p class="lede r">${esc(q.central)}</p>
+     <p class="k r">${esc(q.whyLabel)}</p>
      ${paras(q.why)}`
+  );
+}
+
+function concepts() {
+  const c = C.concepts;
+  return scene(
+    'concepts',
+    'center',
+    1,
+    `<h2 class="h h--sm">${esc(c.heading)}</h2>
+     <div class="grid" role="table" aria-label="${esc(c.heading)}">
+       <div class="grid__row grid__row--head r" role="row">${c.head.map((h) => `<span role="columnheader">${esc(h)}</span>`).join('')}</div>
+       ${c.rows
+         .map(
+           (r) =>
+             `<div class="grid__row r" role="row">${r
+               .map((cell, i) => `<span role="${i ? 'cell' : 'rowheader'}" data-label="${esc(c.head[i])}">${esc(cell)}</span>`)
+               .join('')}</div>`
+         )
+         .join('')}
+     </div>`,
+    'scene--full'
   );
 }
 
 function thesis() {
   const t = C.thesis;
-  return scene(
-    'thesis',
-    'right',
-    1,
-    `${dir(t.direction)}
-     <p class="k r">${esc(t.label)}</p>
-     <p class="thesis r">${esc(t.text)}</p>
-     <p class="thesis thesis--turn r">${esc(t.turn)}</p>`
-  );
+  return scene('thesis', 'right', 1, `<p class="k r">${esc(t.label)}</p><p class="thesis r">${esc(t.text)}</p>`);
 }
 
 function evidence() {
@@ -72,17 +89,10 @@ function evidence() {
         2,
         `${i === 0 ? inning(2) : ''}
          <p class="call r"><span class="call__name">${esc(e.call)}</span><span class="call__where">${esc(e.where)}</span></p>
-         ${dir(e.direction)}
          <h2 class="h h--sm">${esc(e.heading)}</h2>
-         <div class="exchange r">
-           <button class="btn exchange__btn" type="button" data-exchange="${e.id}">${esc(C.exchangeUi.play)}</button>
-           <p class="exchange__note">${esc(C.exchangeUi.note)}</p>
-           <ol class="exchange__lines">${C.exchanges[e.id]
-             .map(([who, text]) => `<li><span class="exchange__who">${esc(who)}</span><span class="exchange__text">${esc(text)}</span></li>`)
-             .join('')}</ol>
-         </div>
-         <p class="k r">What happens</p><p class="r">${esc(e.happens)}</p>
-         <p class="k r">Why it matters</p><p class="r">${esc(e.matters)}</p>`
+         ${line(e.id)}
+         <p class="r">${esc(e.happens)}</p>
+         <p class="k r">Commentary</p><p class="r">${esc(e.matters)}</p>`
       )
     )
     .join('');
@@ -93,13 +103,10 @@ function characters() {
     .map((c, i) =>
       scene(
         c.id,
-        i % 2 ? 'right' : 'left',
+        i % 2 ? 'left' : 'right',
         3,
-        `${i === 0 ? inning(3) : ''}${dir(c.direction)}
+        `${i === 0 ? inning(3) : ''}
          <h2 class="h">${esc(c.name)}</h2>
-         <p class="role r">${esc(c.role)}</p>
-         <p class="lede r">${esc(c.heading)}</p>
-         ${say(c.id, c.name)}
          ${rows(c.rows)}`
       )
     )
@@ -112,11 +119,9 @@ function complexity() {
     c.id,
     'right',
     4,
-    `${inning(4)}${dir(c.direction)}
+    `${inning(4)}
      <h2 class="h">${esc(c.name)}</h2>
      <p class="role r">${esc(c.role)}</p>
-     <p class="lede r">${esc(c.heading)}</p>
-     ${say(c.id, c.name)}
      ${rows(c.qa.map((x) => ({ k: x.q, v: x.a })))}`
   );
 }
@@ -126,17 +131,12 @@ function craft() {
     .map((c, i) =>
       scene(
         c.id,
-        i % 2 ? 'right' : 'left',
+        i % 2 ? 'left' : 'right',
         5,
         `${i === 0 ? inning(5) : ''}
-         <p class="call r"><span class="call__name">${esc(c.choice)}</span></p>
-         ${dir(c.direction)}
-         <h2 class="h h--sm">${esc(c.heading)}</h2>
-         ${rows([
-           { k: 'The moment', v: c.moment },
-           { k: 'How Wilson uses it', v: c.how },
-           { k: 'What it reveals', v: c.reveals },
-         ])}`
+         <p class="call r"><span class="call__name">${esc(c.call)}</span></p>
+         <h2 class="h h--sm">${esc(c.choice)}</h2>
+         ${rows(c.rows)}`
       )
     )
     .join('');
@@ -149,14 +149,13 @@ function fence() {
       `fence-${s.id}`,
       i ? 'right' : 'left',
       6,
-      `${i === 0 ? `${inning(6)}${dir(f.direction)}<p class="r">${esc(f.intro)}</p>` : ''}
-       <p class="call r"><span class="call__name">${i ? 'From outside' : 'From inside'}</span><span class="call__where">${esc(s.pair)}</span></p>
-       <h2 class="h h--xl">${esc(s.name)}</h2>
+      `${i === 0 ? inning(6) : ''}
+       <p class="call r"><span class="call__name">${esc(s.call)}</span></p>
+       <h2 class="h">${esc(s.name)}</h2>
        <p class="lede r">${esc(s.claim)}</p>
-       <p class="k r">Evidence from the play</p>
-       <ul class="pins">${s.evidence
-         .map((e) => `<li class="pin r"><span class="pin__who">${esc(e.who)}</span><span class="pin__where">${esc(e.where)}</span><span class="pin__text">${esc(e.text)}</span></li>`)
-         .join('')}</ul>`
+       <p class="k r">${esc(f.evidenceLabel)}</p>
+       <p class="r">${esc(s.evidence)}</p>
+       ${line(`fence-${s.id}`)}`
     );
   return (
     f.sides.map(sideScene).join('') +
@@ -170,33 +169,8 @@ function fence() {
          <button class="btn" type="button" data-side="-1" aria-pressed="false">${esc(f.sides[0].button)}</button>
          <button class="btn" type="button" data-side="1" aria-pressed="false">${esc(f.sides[1].button)}</button>
        </div>
-       <p class="sides__now direction r" aria-live="polite" data-default="You are standing on the fence line.">(You are standing on the fence line.)</p>`
+       <p class="sides__now direction r" aria-live="polite" data-default="${esc(f.line)}">(${esc(f.line)})</p>`
     )
-  );
-}
-
-function world() {
-  const w = C.world;
-  return scene(
-    'world',
-    'right',
-    7,
-    `${inning(7)}${dir(w.direction)}
-     <h2 class="h">${esc(w.heading)}</h2>
-     <p class="call r"><span class="call__name">${esc(w.then.label)}</span></p>
-     <p class="lede r">${esc(w.then.heading)}</p>
-     ${paras(w.then.body)}
-     <p class="call r"><span class="call__name">${esc(w.now.label)}</span></p>
-     <p class="lede r">${esc(w.now.heading)}</p>
-     <ul class="facts">${w.now.facts
-       .map(
-         (x) =>
-           `<li class="fact r"><span class="fact__stat">${esc(x.stat)}</span><span class="fact__text">${esc(x.text)} <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a></span></li>`
-       )
-       .join('')}</ul>
-     ${paras(w.now.body)}
-     <p class="support r">${esc(w.now.support)}</p>`,
-    'scene--wide'
   );
 }
 
@@ -206,19 +180,11 @@ function frq() {
   return scene(
     'frq',
     'left',
-    8,
-    `${inning(8)}${dir(f.direction)}
+    7,
+    `${inning(7)}
      <h2 class="h h--sm">${esc(f.heading)}</h2>
-     <ol class="prompts r">${f.prompts
-       .map(
-         (p) =>
-           `<li class="prompt${p.id === f.chosen ? ' is-chosen' : ''}"><span class="prompt__id">${p.id}</span><span class="prompt__name">${esc(p.name)}</span><span class="prompt__gist">${esc(p.gist)}</span>${
-             p.id === f.chosen ? '<span class="prompt__flag">Our choice</span>' : ''
-           }</li>`
-       )
-       .join('')}</ol>
-     <p class="k r">Why Prompt ${esc(f.chosen)}</p>
-     <p class="r">${esc(f.why)}</p>
+     <p class="k r">Prompt ${esc(f.chosen)}</p>
+     <p class="r">${esc(f.prompt)}</p>
      <p class="k r">Our paragraph <span class="count">${words} words</span></p>
      <p class="essay r">${esc(f.paragraph)}</p>`,
     'scene--wide'
@@ -230,22 +196,14 @@ function reflection() {
   return scene(
     'reflection',
     'center',
-    9,
-    `${inning(9)}${dir(r.direction)}
+    8,
+    `${inning(8)}
      <h2 class="h">${esc(r.heading)}</h2>
-     <p class="r">${esc(r.note)}</p>
      <div class="cards">${r.responses
        .map(
          (m) =>
            `<article class="card r"><h3 class="card__name">${esc(m.name)}</h3>${r.questions
-             .map(
-               (q, i) =>
-                 `<div class="card__q"><p class="k">${esc(q.k)}</p><p class="card__prompt">${esc(q.q)}</p>${
-                   m.answers[i] && m.answers[i].trim()
-                     ? `<p class="card__a">${esc(m.answers[i])}</p>`
-                     : `<p class="card__a card__a--pending">${esc(r.pending)}</p>`
-                 }</div>`
-             )
+             .map((q, i) => `<div class="card__q"><p class="k">${esc(q.k)}</p><p class="card__a">${esc(m.answers[i] || '')}</p></div>`)
              .join('')}</article>`
        )
        .join('')}</div>`,
@@ -255,16 +213,13 @@ function reflection() {
 
 function finale() {
   const f = C.finale;
+  const n = C.lastInning.n;
   return scene(
     'finale',
     'left',
-    10,
-    `<p class="inning r"><span class="inning__n inning__n--x" aria-hidden="true">X</span><span class="inning__name">Extra innings</span></p>
-     ${dir(f.direction)}
-     <h2 class="h">${esc(f.heading)}</h2>
-     ${paras(f.body)}
-     <button class="hold r" type="button" data-done="${esc(f.holdDone)}"><span class="hold__fill" aria-hidden="true"></span><span class="hold__label">${esc(f.hold)}</span></button>
-     <p class="closing">${esc(f.closing)}</p>`,
+    n,
+    `<p class="inning r"><span class="inning__n inning__n--x" aria-hidden="true">X</span><span class="inning__name">${esc(C.lastInning.name)}</span></p>
+     <button class="hold r" type="button" data-done="${esc(f.holdDone)}"><span class="hold__fill" aria-hidden="true"></span><span class="hold__label">${esc(f.hold)}</span></button>`,
     'scene--finale'
   );
 }
@@ -274,17 +229,13 @@ function credits() {
   return scene(
     'credits',
     'left',
-    10,
+    C.lastInning.n,
     `<h2 class="h h--sm">${esc(c.heading)}</h2>
-     <p class="r">${esc(c.made)}</p>
-     <p class="r">${esc(c.voices)}</p>
-     <p class="r">${esc(c.assets)}</p>
-     <p class="k r">Company</p>
-     <p class="r">${C.project.members.map(esc).join(', ')}. ${esc(C.project.course)}, ${esc(C.project.classPeriod)}.</p>
-     <p class="k r">Works cited</p>
-     <ul class="works">${c.works
-       .map((w) => `<li class="r">${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.text)}</a>` : esc(w.text)}</li>`)
-       .join('')}</ul>
+     <p class="k r">${esc(c.company)}</p>
+     <p class="r">${C.project.members.map(esc).join(', ')}. ${esc(C.project.course)}.</p>
+     ${paras(c.notes)}
+     <p class="k r">Work cited</p>
+     <ul class="works">${c.works.map((w) => `<li class="r">${esc(w.text)}</li>`).join('')}</ul>
      <div class="exits r">
        <button class="btn" type="button" data-action="walk">${esc(C.finale.walk)}</button>
        <button class="btn btn--quiet" type="button" data-action="restart">${esc(C.finale.restart)}</button>
@@ -294,11 +245,15 @@ function credits() {
 }
 
 export function render(root) {
-  root.innerHTML = [hero(), question(), thesis(), evidence(), characters(), complexity(), craft(), fence(), world(), frq(), reflection(), finale(), credits()].join('');
+  root.innerHTML = [hero(), question(), concepts(), thesis(), evidence(), characters(), complexity(), craft(), fence(), frq(), reflection(), finale(), credits()].join('');
 }
 
 export function renderProgram(root) {
-  root.innerHTML = `<ol class="program__list">${C.innings
-    .map((i) => `<li><button type="button" data-inning="${i.n}"><span class="program__n">${i.n}</span><span class="program__name">${esc(i.name)}</span></button></li>`)
-    .join('')}<li><button type="button" data-inning="10"><span class="program__n">X</span><span class="program__name">Extra innings</span></button></li></ol>`;
+  const all = [...C.innings, C.lastInning];
+  root.innerHTML = `<ol class="program__list">${all
+    .map(
+      (i) =>
+        `<li><button type="button" data-inning="${i.n}"><span class="program__n">${i.n > C.innings.length ? 'X' : i.n}</span><span class="program__name">${esc(i.name)}</span></button></li>`
+    )
+    .join('')}</ol>`;
 }

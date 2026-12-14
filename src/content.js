@@ -1,388 +1,140 @@
-// Every word on the site lives in this file.
-// Edit the text here; the layout, the 3D yard and the animations follow.
+// The group's writing lives in group.json, taken as written from the project worksheet.
+// This file only arranges it into scenes and holds the short labels of the interface.
+import G from './group.json';
 
 export const project = {
   play: 'Fences',
   author: 'August Wilson',
   title: 'Building the Fence',
-  topic: 'Identity and Masculinity',
+  topic: G.question.topic,
   course: 'AP Literature final project',
-  // Replace with your names and period.
-  members: ['Group member one', 'Group member two', 'Group member three', 'Group member four'],
-  classPeriod: 'Period —',
+  members: G.reflections.map((r) => r.name),
 };
 
+// Section names follow the headings of the project worksheet.
 export const innings = [
-  { n: 1, name: 'The question' },
-  { n: 2, name: 'The evidence' },
-  { n: 3, name: 'The men' },
-  { n: 4, name: 'The contradiction' },
-  { n: 5, name: 'The craft' },
-  { n: 6, name: 'The fence' },
-  { n: 7, name: 'The world' },
-  { n: 8, name: 'The argument' },
-  { n: 9, name: 'The reflection' },
+  { n: 1, name: 'Introduction and Central Argument' },
+  { n: 2, name: 'Evidence' },
+  { n: 3, name: 'Character Analysis' },
+  { n: 4, name: 'Character Complexity' },
+  { n: 5, name: 'Dramatic and Literary Choices' },
+  { n: 6, name: 'The Fence' },
+  { n: 7, name: 'FRQ 3' },
+  { n: 8, name: 'Individual Reflection' },
 ];
+export const lastInning = { n: innings.length + 1, name: 'The gate' };
 
-export const hero = {
-  direction: '[Write stage direction here]',
-  cue: 'Scroll to build the fence',
-};
+export const hero = { cue: 'Scroll to build the fence' };
 
 export const question = {
-  direction: '[Write stage direction here]',
-  heading: 'What does it cost to be a man in this yard?',
-  assigned:
-    'How do societal expectations of masculinity influence the way individuals define themselves and interact with others?',
-  why: [
-    '[Write explanation here]',
-    '[Write explanation here]',
-  ],
+  heading: G.question.topic,
+  topicLabel: 'Our assigned topic',
+  centralLabel: 'Our central question',
+  central: G.question.central,
+  whyLabel: 'Why is this question important to understanding the play?',
+  why: G.question.why,
 };
 
-export const thesis = {
-  direction: '[Write stage direction here]',
-  label: 'Our thesis',
-  text: '[Write thesis here]',
-  turn: '[Write connecting statement here]',
+// The table is read cell by cell: four header cells, then three rows of four.
+const cells = G.concepts_cells;
+export const concepts = {
+  heading: 'Concepts of Masculinity',
+  head: cells.slice(0, 4),
+  rows: [cells.slice(4, 8), cells.slice(8, 12), cells.slice(12, 16)],
 };
 
-export const evidence = [
-  {
-    id: 'ev-pitch',
-    call: 'The pitch',
-    where: '[Act and scene]',
-    direction: '[Write stage direction here]',
-    heading: 'A son asks to be liked and is handed a bill',
-    happens:
-      '[What happens?]',
-    matters:
-      '[Why it matters?]',
-  },
-  {
-    id: 'ev-strike1',
-    call: 'Strike one',
-    where: '[Act and scene]',
-    direction: '[Write stage direction here]',
-    heading: 'Manhood is inherited in a fight',
-    happens:
-      '[What happens?]',
-    matters:
-      '[Why it matters?]',
-  },
-  {
-    id: 'ev-strike2',
-    call: 'Strike two',
-    where: '[Act and scene]',
-    direction: '[Write stage direction here]',
-    heading: 'A marriage described as one man’s at-bat',
-    happens:
-      '[What happens?]',
-    matters:
-      '[Why it matters?]',
-  },
-  {
-    id: 'ev-strike3',
-    call: 'Strike three',
-    where: '[Act and scene]',
-    direction: '[Write stage direction here]',
-    heading: 'The father wins the bat and loses the yard',
-    happens:
-      '[What happens?]',
-    matters:
-      '[Why it matters?]',
-  },
-];
+export const thesis = { label: 'Thesis', text: G.thesis };
+
+// A line counts as quoted when the group put it in quotation marks in their own writing.
+const quoted = (text) => {
+  const m = text.match(/“([^”]+)”/);
+  return m ? m[1].replace(/[,.]$/, '') : '';
+};
+const pageAfterQuote = (text) => {
+  const m = text.match(/”[^(]{0,80}\((\d+)\)/);
+  return m ? m[1] : '';
+};
+
+const evKeys = ['ev-1', 'ev-2', 'ev-3', 'ev-4'];
+const evSpeakers = ['troy', 'troy', 'lyons', 'cory'];
+export const evidence = G.moments.map((m, i) => ({
+  id: evKeys[i],
+  call: `Moment ${m.n}`,
+  where: m.where,
+  heading: m.title,
+  happens: m.evidence,
+  matters: m.commentary,
+}));
 
 export const characters = [
-  {
-    id: 'cory',
-    name: 'Cory Maxson',
-    role: 'The son',
-    direction: '[Write stage direction here]',
-    heading: 'He cannot refuse the inheritance, only choose what to keep',
-    rows: [
-      {
-        k: 'What he believes and wants',
-        v: '[Answer]',
-      },
-      {
-        k: 'The decision that defines him',
-        v: '[Answer]',
-      },
-      {
-        k: 'What Wilson says through him',
-        v: '[Answer]',
-      },
-    ],
-  },
-  {
-    id: 'gabriel',
-    name: 'Gabriel Maxson',
-    role: 'The brother',
-    direction: '[Write stage direction here]',
-    heading: 'The soldier nobody treats as a man opens the gate',
-    rows: [
-      {
-        k: 'What he believes and wants',
-        v: '[Answer]',
-      },
-      {
-        k: 'How others see him',
-        v: '[Answer]',
-      },
-      {
-        k: 'What Wilson says through him',
-        v: '[Answer]',
-      },
-    ],
-  },
-  {
-    id: 'rose',
-    name: 'Rose Maxson',
-    role: 'The view from outside the code',
-    direction: '[Write stage direction here]',
-    heading: 'She keeps the account that Troy’s manhood never opens',
-    rows: [
-      {
-        k: 'What she believes and wants',
-        v: '[Answer]',
-      },
-      {
-        k: 'The decision that defines her',
-        v: '[Answer]',
-      },
-      {
-        k: 'What Wilson says through her',
-        v: '[Answer]',
-      },
-    ],
-  },
+  { id: 'troy', name: 'Troy Maxson', rows: G.troy },
+  { id: 'cory', name: 'Cory Maxson', rows: G.cory },
 ];
 
 export const complexity = {
-  id: 'troy',
-  name: 'Troy Maxson',
+  id: 'lyons',
+  name: 'Lyons Maxson',
   role: 'Character complexity',
-  direction: '[Write stage direction here]',
-  heading: 'The man who preaches responsibility and cannot bear its weight',
-  qa: [
-    {
-      q: 'What does he believe or want?',
-      a: '[Answer]',
-    },
-    {
-      q: 'What actions complicate that belief?',
-      a: '[Answer]',
-    },
-    {
-      q: 'Why might Wilson have built the contradiction?',
-      a: '[Answer]',
-    },
-    {
-      q: 'How does this change the reading of the play?',
-      a: '[Answer]',
-    },
-  ],
+  qa: G.complexity,
 };
 
-export const craft = [
-  {
-    id: 'craft-language',
-    choice: 'Dialogue and repetition',
-    direction: '[Write stage direction here]',
-    heading: 'Baseball is the only language Troy has',
-    moment:
-      '[Describe the moment here]',
-    how: '[Explain how here]',
-    reveals:
-      '[Explain what this reveals here]',
-  },
-  {
-    id: 'craft-directions',
-    choice: 'Stage directions',
-    direction: '[Write stage direction here]',
-    heading: 'The play ends when the talking stops',
-    moment:
-      '[Describe the moment here]',
-    how: '[Explain how here]',
-    reveals:
-      '[Explain what this reveals here]',
-  },
-  {
-    id: 'craft-setting',
-    choice: 'Setting',
-    direction: '[Write stage direction here]',
-    heading: 'We never leave the yard',
-    moment:
-      '[Describe the moment here]',
-    how: '[Explain how here]',
-    reveals:
-      '[Explain what this reveals here]',
-  },
-];
+const craftKeys = ['craft-1', 'craft-2'];
+export const craft = G.craft.map((c, i) => ({
+  id: craftKeys[i],
+  call: `Dramatic Choice #${i + 1}`,
+  choice: c.name,
+  rows: [
+    { k: 'Specific Moment from the Play', v: c.moment },
+    { k: 'How does Wilson use this choice?', v: c.how },
+    { k: 'What does this choice reveal about the play’s larger meaning?', v: c.reveals },
+  ],
+}));
 
 export const fence = {
-  direction: '[Write stage direction here]',
-  heading: 'One fence, two sides',
-  intro:
-    '[Write introduction here]',
   sides: [
     {
       id: 'inside',
       button: 'Stand inside the yard',
-      name: 'Armor',
-      pair: 'Protection, belonging',
-      claim:
-        '[Write claim here]',
-      evidence: [
-        {
-          who: '[Character]',
-          where: '[Act and scene]',
-          text: '[Write content here]',
-        },
-        {
-          who: '[Character]',
-          where: '[Act and scene]',
-          text: '[Write content here]',
-        },
-        {
-          who: '[Character]',
-          where: '[Act and scene]',
-          text: '[Write content here]',
-        },
-      ],
+      call: 'Our First Interpretation of the Fence',
+      name: 'Protection',
+      claim: G.fence.first,
+      evidence: G.fence.firstEvidence,
     },
     {
       id: 'outside',
       button: 'Stand outside it',
-      name: 'Cage',
-      pair: 'Confinement, exclusion',
-      claim:
-        '[Write claim here]',
-      evidence: [
-        {
-          who: '[Character]',
-          where: '[Act and scene]',
-          text: '[Write content here]',
-        },
-        {
-          who: '[Character]',
-          where: '[Act and scene]',
-          text: '[Write content here]',
-        },
-        {
-          who: '[Character]',
-          where: '[Act and scene]',
-          text: '[Write content here]',
-        },
-      ],
+      call: 'Our Second Interpretation of the Fence',
+      name: 'Exclusion',
+      claim: G.fence.second,
+      evidence: G.fence.secondEvidence,
     },
   ],
-  synthesisHeading: 'What the two readings do to each other',
-  synthesis: [
-    '[Write synthesis here]',
-    '[Write synthesis here]',
-  ],
-};
-
-export const world = {
-  direction: '[Write stage direction here]',
-  heading: 'The yard is bigger than it looks',
-  then: {
-    label: '1957',
-    heading: 'A country that withheld the usual proofs',
-    body: [
-      '[Write content here]',
-      '[Write content here]',
-    ],
-  },
-  now: {
-    label: 'Today',
-    heading: 'The same rules, still enforced',
-    facts: [
-      {
-        stat: '[Statistic]',
-        text: '[Write content here]',
-        source: '[Source]',
-        url: '[Source URL]',
-      },
-      {
-        stat: '[Statistic]',
-        text: '[Write content here]',
-        source: '[Source]',
-        url: '[Source URL]',
-      },
-      {
-        stat: '[Statistic]',
-        text: '[Write content here]',
-        source: '[Source]',
-        url: '[Source URL]',
-      },
-    ],
-    body: [
-      '[Write content here]',
-      '[Write content here]',
-    ],
-    support: '[Write support note here]',
-  },
+  evidenceLabel: 'Evidence from the Play',
+  synthesisHeading: 'How do these competing interpretations make the symbol more complex?',
+  synthesis: [G.fence.complex],
+  line: 'On the fence line',
 };
 
 export const frq = {
-  direction: '[Write stage direction here]',
-  heading: 'The prompt that fits our reading best',
-  prompts: [
-    { id: 'A', name: 'Surroundings', gist: 'Cultural, physical, or geographical surroundings shape a character’s psychological or moral traits.' },
-    { id: 'B', name: 'Justice', gist: 'A character responds in a significant way to justice or injustice.' },
-    { id: 'C', name: 'The past', gist: 'A character must contend with some aspect of the past, personal or societal.' },
-    { id: 'D', name: 'A symbol', gist: 'One symbol functions in the work and reveals something about its characters or themes.' },
-    { id: 'E', name: 'Moral ambiguity', gist: 'A morally ambiguous character plays a pivotal role.' },
-  ],
-  chosen: 'A',
-  why: '[Write explanation here]',
-  paragraph:
-    '[Write paragraph here]',
+  heading: 'FRQ 3',
+  chosen: 'C',
+  prompt: G.frq.prompt,
+  paragraph: G.frq.paragraph,
 };
 
 export const reflection = {
-  direction: '[Write stage direction here]',
-  heading: 'Individual reflections',
-  note: 'Each group member answers these three questions independently.',
+  heading: 'Individual Reflection',
   questions: [
-    {
-      k: 'Wilson’s message',
-      q: 'What is the most important idea August Wilson communicates through Fences? Use at least one specific moment from the play.',
-    },
-    {
-      k: 'Character complexity',
-      q: 'Which character’s perspective or experiences most complicate the play’s central conflicts, and how does that character challenge a simple interpretation?',
-    },
-    {
-      k: 'The title',
-      q: 'How has your understanding of the title changed after reading the play?',
-    },
+    { k: 'Question 1: Wilson’s Message' },
+    { k: 'Question 2: Character Complexity' },
+    { k: 'Question 3: The Title' },
   ],
-  // One entry per group member. Paste each person's own answers between the quotes.
-  responses: [
-    { name: project.members[0], answers: ['[Answer]', '[Answer]', '[Answer]'] },
-    { name: project.members[1], answers: ['[Answer]', '[Answer]', '[Answer]'] },
-    { name: project.members[2], answers: ['[Answer]', '[Answer]', '[Answer]'] },
-    { name: project.members[3], answers: ['[Answer]', '[Answer]', '[Answer]'] },
-  ],
-  pending: 'This response will be added by its author.',
+  responses: G.reflections,
 };
 
 export const finale = {
-  direction: '[Write stage direction here]',
-  heading: 'A fence needs a gate',
-  body: [
-    '[Write content here]',
-    '[Write content here]',
-  ],
   hold: 'Hold to open the gate',
   holdDone: 'The gate is open',
-  closing:
-    '[Write closing statement here]',
   walk: 'Walk the yard',
   leaveWalk: 'Leave the yard',
   walkHint: 'Drag to look around. Scroll or pinch to move closer.',
@@ -390,66 +142,27 @@ export const finale = {
 };
 
 // ---------------------------------------------------------------------------
-// Voices. These lines are ours, written in plain words; none is quoted from the play.
-// The audio in public/voice is synthesized. To use your own recordings, save them
-// over the files with the same names (line-troy.mp3, line-cory.mp3, and so on).
+// The spoken lines. Each one is a line the group quotes from the play in the
+// writing above; nothing here is invented. [scene, speaker, source text]
 // ---------------------------------------------------------------------------
-export const voice = {
-  caption: 'in our words',
-  credit: '[Write voice credits here]',
-  lines: {
-    cory: '[Write voice line here]',
-    gabriel: '[Write voice line here]',
-    rose: '[Write voice line here]',
-    troy: '[Write voice line here]',
-  },
-};
-
-// The four evidence scenes, staged. Each is a short exchange in our own words that
-// follows what happens in the play; none of it is quoted. [speaker, line]
-export const exchanges = {
-  'ev-pitch': [
-    ['cory', '[Write dialogue here]'],
-    ['troy', '[Write dialogue here]'],
-    ['troy', '[Write dialogue here]'],
-  ],
-  'ev-strike1': [
-    ['troy', '[Write dialogue here]'],
-    ['cory', '[Write dialogue here]'],
-    ['troy', '[Write dialogue here]'],
-  ],
-  'ev-strike2': [
-    ['troy', '[Write dialogue here]'],
-    ['rose', '[Write dialogue here]'],
-    ['troy', '[Write dialogue here]'],
-  ],
-  'ev-strike3': [
-    ['cory', '[Write dialogue here]'],
-    ['troy', '[Write dialogue here]'],
-    ['troy', '[Write dialogue here]'],
-  ],
-};
-export const exchangeUi = { play: 'Play the scene', stop: 'Stop the scene', note: 'The scene in our words, acted out in the yard.' };
+const spoken = [
+  ...G.moments.map((m, i) => [evKeys[i], evSpeakers[i], m.evidence]),
+  ['fence-inside', 'troy', G.fence.firstEvidence],
+  ['fence-outside', 'troy', G.fence.secondEvidence],
+];
+export const exchanges = Object.fromEntries(
+  spoken
+    .map(([key, who, text]) => [key, { who, text: quoted(text), page: pageAfterQuote(text) }])
+    .filter(([, line]) => line.text)
+);
+export const exchangeUi = { play: 'Hear the line', stop: 'Stop', note: 'Quoted from the play' };
 
 export const credits = {
-  heading: 'Program notes',
-  made: '[Write project notes here]',
-  voices: voice.credit,
-  assets: '[Write asset credits here]',
-  works: [
-    { text: '[Write citation here]' },
-    {
-      text: '[Write citation here]',
-      url: '[Source URL]',
-    },
-    {
-      text: '[Write citation here]',
-      url: '[Source URL]',
-    },
-    {
-      text: '[Write citation here]',
-      url: '[Source URL]',
-    },
-    { text: '[Write citation here]' },
+  heading: 'Credits',
+  company: 'Group 6',
+  notes: [
+    'The yard is drawn in the browser with three.js. Wood and brick textures come from the three.js examples, and the sky light from the @pmndrs/assets package.',
+    'The spoken lines are read by synthetic voices (Kokoro).',
   ],
+  works: [{ text: 'Wilson, August. Fences.' }],
 };
