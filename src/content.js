@@ -73,7 +73,7 @@ export const characters = [
 
 export const complexity = {
   id: 'lyons',
-  name: 'Lyons Maxson',
+  name: G.complexity_name || 'Lyons Maxson',
   role: 'Character complexity',
   qa: G.complexity,
 };
