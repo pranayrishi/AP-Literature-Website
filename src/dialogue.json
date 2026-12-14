@@ -1,28 +1,28 @@
 {
   "_how": "Each scene plays its lines in order. To add a line, type it between the quotation marks after \"text\", exactly as it appears in your book. A line left empty is skipped. An entry with \"quoted\": true is the line already quoted in the worksheet for that scene, so leave it as it is. \"who\" can be troy, cory, lyons, bono or rose, and must be someone standing in that scene.",
   "ev-1": [
-    { "who": "cory", "text": "", "page": "39" },
-    { "who": "troy", "text": "", "page": "39" },
+    { "who": "cory", "text": "How come you ain't never liked me?", "page": "39" },
+    { "who": "troy", "text": "Liked you? Who the hell say I got to like you?", "page": "39" },
     { "who": "troy", "quoted": true }
   ],
   "ev-2": [
-    { "who": "lyons", "text": "", "page": "52" },
-    { "who": "troy", "text": "", "page": "53" },
+    { "who": "lyons", "text": "You ought to stop that, Pop. Everybody feed their kids.", "page": "52" },
+    { "who": "troy", "text": "But I'll say this for him . . . he felt a responsibility toward us.", "page": "53" },
     { "who": "troy", "quoted": true }
   ],
   "ev-3": [
-    { "who": "troy", "text": "", "page": "19" },
+    { "who": "troy", "text": "I can get you on the rubbish if you want to work.", "page": "19" },
     { "who": "lyons", "quoted": true },
-    { "who": "lyons", "text": "", "page": "20" }
+    { "who": "lyons", "text": "If you wanted to change me, you should have been there when I was growing up.", "page": "20" }
   ],
   "ev-4": [
-    { "who": "troy", "text": "", "page": "86" },
+    { "who": "troy", "text": "And if you wanna go in my house and I'm sitting on the steps . . . you say excuse me.", "page": "86" },
     { "who": "cory", "quoted": true },
-    { "who": "troy", "text": "", "page": "88" }
+    { "who": "troy", "text": "You a man. Now, let's see you act like one.", "page": "88" }
   ],
   "fence-inside": [{ "who": "troy", "quoted": true }],
   "fence-outside": [
-    { "who": "cory", "text": "", "page": "91" },
+    { "who": "cory", "text": "Tell Mama I'll be back for my things.", "page": "91" },
     { "who": "troy", "quoted": true }
   ]
 }
